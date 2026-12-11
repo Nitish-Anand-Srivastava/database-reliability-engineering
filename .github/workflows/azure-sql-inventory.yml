@@ -1,0 +1,31 @@
+name: Azure SQL inventory script validation
+
+on:
+  pull_request:
+    paths:
+      - 'automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1'
+      - '.github/workflows/azure-sql-inventory.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1'
+      - '.github/workflows/azure-sql-inventory.yml'
+
+jobs:
+  powershell-parser:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $PWD 'automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1'),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Error
+          }
