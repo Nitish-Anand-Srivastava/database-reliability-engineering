@@ -87,6 +87,79 @@ JOIN sys.tcp_endpoints AS te
     ON te.endpoint_id = e.endpoint_id
 WHERE e.type_desc = 'DATABASE_MIRRORING';
 
+
+
+-- Cluster-level database readiness for failover.
+-- is_failover_ready=1 means the cluster marks that secondary database synchronized.
+-- Assess every database and the selected target replica; this is not a group-wide
+-- guarantee unless every required database row is ready.
+SELECT
+    ag.name AS availability_group,
+    adc.database_name,
+    ar.replica_server_name,
+    drcs.is_failover_ready,
+    drcs.is_database_joined,
+    drcs.is_pending_secondary_suspend,
+    drcs.recovery_lsn,
+    drcs.truncation_lsn
+FROM sys.dm_hadr_database_replica_cluster_states AS drcs
+JOIN sys.availability_replicas AS ar
+    ON ar.replica_id = drcs.replica_id
+JOIN sys.availability_groups AS ag
+    ON ag.group_id = ar.group_id
+JOIN sys.availability_databases_cluster AS adc
+    ON adc.group_database_id = drcs.group_database_id
+   AND adc.group_id = ar.group_id
+ORDER BY ag.name, ar.replica_server_name, adc.database_name;
+
+-- WSFC cluster/quorum snapshot as visible to this SQL Server instance.
+-- DMV values can be unavailable when the instance lacks cluster connectivity/quorum.
+SELECT
+    cluster_name,
+    quorum_type_desc,
+    quorum_state_desc,
+    cluster_member_count,
+    network_subnet_count
+FROM sys.dm_hadr_cluster;
+
+SELECT
+    member_name,
+    member_type_desc,
+    member_state_desc,
+    number_of_quorum_votes
+FROM sys.dm_hadr_cluster_members
+ORDER BY member_name;
+
+-- AG listener configuration and IP registration.
+SELECT
+    ag.name AS availability_group,
+    l.dns_name,
+    l.port,
+    l.is_conformant,
+    l.ip_configuration_string_from_cluster,
+    lip.ip_address,
+    lip.ip_subnet_mask,
+    lip.state_desc AS listener_ip_state,
+    lip.is_dhcp
+FROM sys.availability_group_listeners AS l
+JOIN sys.availability_groups AS ag
+    ON ag.group_id = l.group_id
+LEFT JOIN sys.availability_group_listener_ip_addresses AS lip
+    ON lip.listener_id = l.listener_id
+ORDER BY ag.name, l.dns_name, lip.ip_address;
+
+-- SQL Server TCP listener state (includes AG listener endpoints where exposed).
+SELECT
+    listener_id,
+    ip_address,
+    is_ipv4,
+    port,
+    type_desc,
+    state_desc,
+    start_time
+FROM sys.dm_tcp_listener_states
+ORDER BY port, ip_address;
+
 -- Recent AG-related SQL Server error log entries (pattern-based).
 -- Requires VIEW SERVER STATE or version-appropriate permission.
 EXEC master.dbo.xp_readerrorlog 0, 1, N'Always On';
