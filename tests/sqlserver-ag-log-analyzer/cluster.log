@@ -1,0 +1,2 @@
+00001334.00002ef4::2026/12/10-12:00:00.100 ERR [RES] SQL Server Availability Group [hadrag] Resource Alive result 0.
+00001334.00002ef4::2026/12/10-12:00:00.250 WARN [RHS] Resource ag IsAlive has indicated failure.
