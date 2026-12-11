@@ -131,6 +131,13 @@ $findings = foreach ($event in $events) {
                 Source = $event.Source
                 Message = $event.Message
                 Path = $event.Path
+                CorrelatedEventCount = @(
+                    $events | Where-Object {
+                        $_.Timestamp -ge $event.Timestamp.AddMinutes(-$CorrelationWindowMinutes) -and
+                        $_.Timestamp -le $event.Timestamp.AddMinutes($CorrelationWindowMinutes) -and
+                        -not ($_.Timestamp -eq $event.Timestamp -and $_.Raw -eq $event.Raw)
+                    }
+                ).Count
             }
             break
         }
