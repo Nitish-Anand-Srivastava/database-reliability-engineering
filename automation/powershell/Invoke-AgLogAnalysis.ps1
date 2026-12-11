@@ -26,15 +26,23 @@ function Get-TextLogEvents {
         }
 
         foreach ($line in Get-Content -LiteralPath $path) {
-            # WSFC CLUSTER.LOG timestamp: PID.TID::YYYY/MM/DD-HH:mm:ss.fff LEVEL
+            # WSFC CLUSTER.LOG can include an optional [Verbose] tag and PID.TID prefix.
+            # Fractional seconds are optional and may vary in precision.
             $clusterMatch = [regex]::Match(
                 $line,
-                '^(?<prefix>\S+::)?(?<stamp>\d{4}/\d{2}/\d{2}-\d{2}:\d{2}:\d{2}\.\d{3})\s+(?<level>INFO|WARN|ERR|DBG)\s+(?<message>.*)$'
+                '^(?:\[Verbose\]\s+)?(?<thread>\S+::)?(?<stamp>\d{4}/\d{2}/\d{2}-\d{2}:\d{2}:\d{2})(?:\.(?<fraction>\d{1,7}))?\s+(?<level>INFO|WARN|ERR|DBG)\s+(?<message>.*)$'
             )
             if ($clusterMatch.Success) {
+                $format = 'yyyy/MM/dd-HH:mm:ss'
+                $stampText = $clusterMatch.Groups['stamp'].Value
+                if ($clusterMatch.Groups['fraction'].Success) {
+                    $fraction = $clusterMatch.Groups['fraction'].Value
+                    $format += '.' + ('f' * $fraction.Length)
+                    $stampText += '.' + $fraction
+                }
                 $stamp = [datetime]::ParseExact(
-                    $clusterMatch.Groups['stamp'].Value,
-                    'yyyy/MM/dd-HH:mm:ss.fff',
+                    $stampText,
+                    $format,
                     [Globalization.CultureInfo]::InvariantCulture
                 )
                 [pscustomobject]@{
@@ -48,15 +56,21 @@ function Get-TextLogEvents {
                 continue
             }
 
-            # SQL ERRORLOG commonly begins with a locale-dependent date and time.
+            # SQL ERRORLOG timestamps can contain variable fractional precision.
             $sqlMatch = [regex]::Match(
                 $line,
-                '^(?<date>\d{4}-\d{2}-\d{2})\s+(?<time>\d{2}:\d{2}:\d{2}\.\d{2})\s+(?<message>.*)$'
+                '^(?<date>\d{4}-\d{2}-\d{2})\s+(?<time>\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?)\s+(?<message>.*)$'
             )
             if ($sqlMatch.Success) {
+                $timeText = $sqlMatch.Groups['time'].Value
+                $timeFormat = 'HH:mm:ss'
+                if ($timeText.Contains('.')) {
+                    $fractionLength = ($timeText.Split('.')[1]).Length
+                    $timeFormat += '.' + ('f' * $fractionLength)
+                }
                 $stamp = [datetime]::ParseExact(
-                    "$($sqlMatch.Groups['date'].Value) $($sqlMatch.Groups['time'].Value)",
-                    'yyyy-MM-dd HH:mm:ss.ff',
+                    "$($sqlMatch.Groups['date'].Value) $timeText",
+                    "yyyy-MM-dd $timeFormat",
                     [Globalization.CultureInfo]::InvariantCulture
                 )
                 [pscustomobject]@{
