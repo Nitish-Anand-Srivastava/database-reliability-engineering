@@ -1,6 +1,4 @@
 """TOML configuration loading and validation."""
-
-import os
 import re
 import tomllib
 from pathlib import Path
@@ -40,9 +38,6 @@ def load_targets(path: str | Path) -> list[Target]:
             raise ValueError(f"Invalid connection_env for {target_id}")
         if not isinstance(timeout, int) or not 1 <= timeout <= 60:
             raise ValueError(f"connect_timeout_seconds for {target_id} must be 1..60")
-        if not os.environ.get(connection_env):
-            raise ValueError(f"Environment variable {connection_env} is not set for {target_id}")
-
         targets.append(Target(target_id, engine, connection_env, timeout))
         seen.add(target_id)
 
