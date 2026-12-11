@@ -33,6 +33,7 @@ if (-not $context) {
 
 function Get-OptionalPropertyValue {
     param([object] $InputObject, [string[]] $PropertyNames)
+    if ($null -eq $InputObject) { return $null }
     foreach ($propertyName in $PropertyNames) {
         $property = $InputObject.PSObject.Properties[$propertyName]
         if ($null -ne $property) { return $property.Value }
