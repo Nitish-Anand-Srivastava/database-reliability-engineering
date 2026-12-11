@@ -139,7 +139,8 @@ jobs:
         run: |
           container_id=$(docker ps --filter ancestor=gvenzl/oracle-free:23-slim-faststart -q | head -n 1)
           test -n "$container_id"
-          docker exec -i "$container_id" sqlplus -s "sys/Fleet_Test_Only_2026!@FREE as sysdba" <<'SQL'
+          docker exec -i "$container_id" sqlplus -s "sys/Fleet_Test_Only_2026!@FREEPDB1 as sysdba" <<'SQL'
+          WHENEVER SQLERROR EXIT SQL.SQLCODE
           GRANT SELECT ON SYS.V_$DATABASE TO FLEET_TEST;
           GRANT SELECT ON SYS.V_$INSTANCE TO FLEET_TEST;
           EXIT;
