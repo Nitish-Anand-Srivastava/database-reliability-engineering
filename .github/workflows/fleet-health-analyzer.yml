@@ -59,10 +59,21 @@ jobs:
           python -m pip install -e ".[dev,postgresql,mysql]"
       - name: Run unit tests
         run: python -m pytest
-      - name: Run live PostgreSQL and MySQL adapter tests
+      - name: Create least-privilege PostgreSQL and MySQL monitoring users
+        run: |
+          PGPASSWORD=fleet_test_password psql -h 127.0.0.1 -U fleet_test -d fleet_test -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE ROLE fleet_monitor LOGIN PASSWORD 'fleet_monitor_test';
+          GRANT CONNECT ON DATABASE fleet_test TO fleet_monitor;
+          GRANT pg_monitor TO fleet_monitor;
+          SQL
+          mysql --protocol=tcp -h 127.0.0.1 -uroot -pfleet_test_password <<'SQL'
+          CREATE USER 'fleet_monitor'@'%' IDENTIFIED BY 'fleet_monitor_test';
+          GRANT USAGE ON *.* TO 'fleet_monitor'@'%';
+          SQL
+      - name: Run live PostgreSQL and MySQL adapter tests as restricted users
         env:
-          FLEET_TEST_POSTGRES_DSN: postgresql://fleet_test:fleet_test_password@127.0.0.1:5432/fleet_test
-          FLEET_TEST_MYSQL_URL: mysql://root:fleet_test_password@127.0.0.1:3306/fleet_test
+          FLEET_TEST_POSTGRES_DSN: postgresql://fleet_monitor:fleet_monitor_test@127.0.0.1:5432/fleet_test
+          FLEET_TEST_MYSQL_URL: mysql://fleet_monitor:fleet_monitor_test@127.0.0.1:3306/fleet_test
         run: python -m pytest tests/test_live_integration.py -vv
       - name: Compile package
         run: python -m compileall -q src tests
@@ -97,15 +108,17 @@ jobs:
           sudo apt-get install -y freetds-dev freetds-bin tdsodbc unixodbc-dev
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,sqlserver]"
-      - name: Run live SQL Server adapter test
-        env:
-          FLEET_TEST_SQLSERVER_CONNECTION: "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;UID=sa;PWD=Fleet_Test_Only_2026!;TDS_Version=7.4"
+      - name: Create least-privilege SQL Server monitoring login
         run: |
           for attempt in $(seq 1 30); do
             if python -c "import socket; socket.create_connection(('127.0.0.1',1433),2).close()" 2>/dev/null; then break; fi
             sleep 10
           done
-          python -m pytest tests/test_live_integration.py -vv -k sqlserver
+          /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P 'Fleet_Test_Only_2026!' -C -b -Q "CREATE LOGIN fleet_monitor WITH PASSWORD='Fleet_Monitor_Test_2026!'; USE master; CREATE USER fleet_monitor FOR LOGIN fleet_monitor; GRANT VIEW SERVER PERFORMANCE STATE TO fleet_monitor;"
+      - name: Run live SQL Server adapter test as restricted user
+        env:
+          FLEET_TEST_SQLSERVER_CONNECTION: "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;UID=fleet_monitor;PWD=Fleet_Monitor_Test_2026!;TDS_Version=7.4"
+        run: python -m pytest tests/test_live_integration.py -vv -k sqlserver
 
   oracle-integration:
     runs-on: ubuntu-latest
