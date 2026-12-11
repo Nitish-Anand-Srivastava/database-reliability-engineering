@@ -115,3 +115,21 @@ The repository now includes a dedicated SQL Server and Azure SQL workstream:
 - [SQL Server engineering article series](platforms/sql-server/README.md#published-engineering-articles): nine published operational deep dives.
 
 Azure SQL Database PaaS is treated separately from SQL Server on WSFC/Azure VMs. The tools are diagnostic-only; they do not trigger failover, force quorum, resume data movement or change production configuration.
+
+
+## Multi-engine diagnostics and cloud decision assets
+
+The December 2026 DBRE expansion adds read-only starter diagnostics and decision references:
+
+- [Oracle session and wait snapshot](platforms/oracle/diagnostics/oracle-session-wait-snapshot.sql)
+- [PostgreSQL health snapshot](platforms/postgresql/diagnostics/postgres-health-snapshot.sql)
+- [MySQL replication health snapshot](platforms/mysql/diagnostics/mysql-replication-health.sql)
+- [SQL Server wait and I/O snapshot](platforms/sql-server/diagnostics/sql-server-wait-and-io-snapshot.sql)
+- [AWS RDS inventory](automation/python/aws-rds-inventory.py)
+- [Azure Database for PostgreSQL inventory](automation/powershell/Get-AzurePostgresInventory.ps1)
+- [PostgreSQL connection pressure report](automation/python/postgres-connection-pressure.py)
+- [Backup and restore validation checklist](operations/database-backup-restore-validation-checklist.md)
+- [Managed PostgreSQL comparison matrix](platforms/cloud/managed-postgresql-comparison-matrix.md)
+- [Azure SQL deployment decision matrix](platforms/sql-server/azure-sql-deployment-decision-matrix.md)
+
+All diagnostic SQL is intended to be read-only. Cloud inventory examples use describe/list operations. Confirm permissions, engine version, module version, and output fields in a non-production environment before standardizing them. The assets are starting points, not a substitute for release-specific validation or production change control.
