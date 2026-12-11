@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'automation/powershell/Invoke-AgLogAnalysis.ps1'
+      - 'operations/sql-server/wsfc-quorum-readonly-collection.ps1'
+      - 'platforms/azure-sql-database/automation/Get-AzureSqlHaDrInventory.ps1'
       - 'tests/sqlserver-ag-log-analyzer/**'
       - '.github/workflows/sqlserver-ag-log-analyzer.yml'
   push:
@@ -30,6 +32,22 @@ jobs:
           ) | Out-Null
           if ($errors.Count -gt 0) {
             $errors | Format-List | Out-String | Write-Error
+          }
+          $additionalScripts = @(
+            'operations/sql-server/wsfc-quorum-readonly-collection.ps1',
+            'platforms/azure-sql-database/automation/Get-AzureSqlHaDrInventory.ps1'
+          )
+          foreach ($scriptPath in $additionalScripts) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Join-Path $PWD $scriptPath),
+              [ref]$tokens,
+              [ref]$errors
+            ) | Out-Null
+            if ($errors.Count -gt 0) {
+              throw ("PowerShell syntax errors in " + $scriptPath + ": " + ($errors | Out-String))
+            }
           }
       - name: Run synthetic evidence smoke test
         shell: pwsh
