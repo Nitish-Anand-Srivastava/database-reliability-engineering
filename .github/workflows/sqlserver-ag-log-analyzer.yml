@@ -1,0 +1,52 @@
+name: SQL Server AG log analyzer
+
+on:
+  pull_request:
+    paths:
+      - 'automation/powershell/Invoke-AgLogAnalysis.ps1'
+      - 'tests/sqlserver-ag-log-analyzer/**'
+      - '.github/workflows/sqlserver-ag-log-analyzer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'automation/powershell/Invoke-AgLogAnalysis.ps1'
+      - 'tests/sqlserver-ag-log-analyzer/**'
+      - '.github/workflows/sqlserver-ag-log-analyzer.yml'
+
+jobs:
+  parser-and-smoke-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $PWD 'automation/powershell/Invoke-AgLogAnalysis.ps1'),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Error
+          }
+      - name: Run synthetic evidence smoke test
+        shell: pwsh
+        run: |
+          $output = Join-Path $env:RUNNER_TEMP 'ag-log-analysis'
+          $args = @{
+            ClusterLogPath = './tests/sqlserver-ag-log-analyzer/cluster.log'
+            SqlErrorLogPath = './tests/sqlserver-ag-log-analyzer/ERRORLOG'
+            WindowsEventCsvPath = './tests/sqlserver-ag-log-analyzer/System.csv'
+            OutputDirectory = $output
+            CorrelationWindowMinutes = 2
+          }
+          ./automation/powershell/Invoke-AgLogAnalysis.ps1 @args
+          $findings = Import-Csv (Join-Path $output 'findings.csv')
+          $timeline = Import-Csv (Join-Path $output 'timeline.csv')
+          if (-not ($findings.Finding -contains 'AG_RESOURCE_ALIVE_FAILURE')) { throw 'AG resource failure marker was not detected.' }
+          if (-not ($findings.Finding -contains 'LEASE_TIMEOUT')) { throw 'Lease timeout marker was not detected.' }
+          if (-not ($findings.Finding -contains 'CLUSTER_SERVICE_TERMINATED')) { throw 'Cluster service termination marker was not detected.' }
+          if ($timeline.Count -lt 4) { throw 'Expected at least four timeline events.' }
+          if (-not (Test-Path (Join-Path $output 'summary.md'))) { throw 'Summary report was not created.' }
