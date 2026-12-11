@@ -19,7 +19,6 @@ SELECT
     ags.primary_recovery_health_desc,
     ags.secondary_recovery_health_desc,
     ags.synchronization_health_desc,
-    ags.is_not_synchronized,
     ags.is_distributed
 FROM sys.availability_groups AS ag
 LEFT JOIN sys.dm_hadr_availability_group_states AS ags
