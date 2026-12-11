@@ -28,7 +28,7 @@ On an elevated PowerShell session, collect the cluster log for the affected node
 Get-ClusterLog -Node <NodeName> -UseLocalTime -Destination C:\Temp\AG-Triage
 ```
 
-For broader cluster context:
+For a repeatable read-only export of node, group, resource, network and quorum state, use [Get-AgWsfcSnapshot.ps1](../../automation/powershell/Get-AgWsfcSnapshot.ps1). It requires the FailoverClusters PowerShell module and appropriate cluster read access. Preserve original cluster logs separately; the snapshot is not a substitute for event logs or AGDiag.
 
 ```powershell
 Get-ClusterNode | Format-Table Name, State
