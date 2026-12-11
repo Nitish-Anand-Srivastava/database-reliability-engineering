@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1'
+      - 'automation/powershell/Get-AgWsfcSnapshot.ps1'
       - '.github/workflows/azure-sql-inventory.yml'
   push:
     branches: [main]
@@ -23,6 +24,16 @@ jobs:
           $errors = $null
           [System.Management.Automation.Language.Parser]::ParseFile(
             (Join-Path $PWD 'automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1'),
+            [ref]$tokens,
+            [ref]$errors
+          ) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | Format-List | Out-String | Write-Error
+          }
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $PWD 'automation/powershell/Get-AgWsfcSnapshot.ps1'),
             [ref]$tokens,
             [ref]$errors
           ) | Out-Null
