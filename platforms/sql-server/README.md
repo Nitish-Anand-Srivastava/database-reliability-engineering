@@ -14,11 +14,14 @@ This toolkit covers SQL Server Always On Availability Groups (AG), Windows Serve
 - [AGDiag evidence collection and analyzer boundaries](../../operations/sql-server/agdiag-evidence-collection.md)
 - [AG and cluster log analyzer](../../automation/powershell/Invoke-AgLogAnalysis.ps1)
 - [AG diagnostic SQL](diagnostics/ag-health-diagnostics.sql)
+- [AG failover-readiness and queue diagnostic](diagnostics/ag-failover-readiness.sql)
+- [Read-only WSFC quorum and cluster evidence collector](../../operations/sql-server/wsfc-quorum-readonly-collection.ps1)
+- [Azure SQL Database HA/DR inventory script](../azure-sql-database/automation/Get-AzureSqlHaDrInventory.ps1)
 - [Azure SQL Database DR checklist](../azure-sql-database/azure-sql-db-ha-dr-checklist.md)
 
 ## Safety model
 
-All diagnostics are read-only unless explicitly documented otherwise. The log analyzer reads files and writes reports only to the output directory. It does not restart services, move roles, force quorum, change AG configuration, resume data movement, or initiate failover.
+All diagnostics are read-only unless explicitly documented otherwise. The log analyzer reads files and writes reports only to the output directory. The WSFC collector and Azure SQL inventory script are read-only evidence collectors; they do not change quorum, move cluster roles, or initiate database failover. It does not restart services, move roles, force quorum, change AG configuration, resume data movement, or initiate failover.
 
 Always capture evidence before remediation. Validate the exact SQL Server version, Windows Server version, AG topology, cluster design, and business RPO/RTO before applying a runbook.
 
