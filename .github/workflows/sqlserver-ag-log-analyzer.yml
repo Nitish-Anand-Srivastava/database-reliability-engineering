@@ -47,6 +47,7 @@ jobs:
           $timeline = Import-Csv (Join-Path $output 'timeline.csv')
           if (-not ($findings.Finding -contains 'AG_RESOURCE_ALIVE_FAILURE')) { throw 'AG resource failure marker was not detected.' }
           if (-not ($findings.Finding -contains 'LEASE_TIMEOUT')) { throw 'Lease timeout marker was not detected.' }
+          if (-not ($findings.Finding -contains 'HEALTH_CHECK_TIMEOUT')) { throw 'Verbose-prefixed health-check marker was not detected.' }
           if (-not ($findings.Finding -contains 'CLUSTER_SERVICE_TERMINATED')) { throw 'Cluster service termination marker was not detected.' }
-          if ($timeline.Count -lt 4) { throw 'Expected at least four timeline events.' }
+          if ($timeline.Count -lt 5) { throw 'Expected at least four timeline events.' }
           if (-not (Test-Path (Join-Path $output 'summary.md'))) { throw 'Summary report was not created.' }
