@@ -164,7 +164,7 @@ def _mysql(target: Target, url: str) -> tuple[dict[str, Any], list[Finding]]:
         threads = int(status_row[1])
         utilization = threads / int(max_connections) if int(max_connections) else 0
         return (
-            {"version": str(version), "database": database, "read_only": bool(read_only),
+            {"version": str(version), "database": database, "read_only": str(read_only).strip().upper() in {"1", "ON", "TRUE"},
              "max_connections": int(max_connections), "threads_connected": threads},
             [Finding("mysql.connection_utilization",
                      "high" if utilization >= 0.90 else
