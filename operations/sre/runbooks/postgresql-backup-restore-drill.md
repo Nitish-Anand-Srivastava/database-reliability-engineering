@@ -114,9 +114,10 @@ recovery_target_timeline = 'latest'
 recovery_target_action = 'pause'
 ```
 
-Create the signal file as the PostgreSQL OS account:
+Create the signal file as the PostgreSQL OS account. Each command block is independently executable; set the path again rather than relying on a shell variable from an earlier block:
 
 ```bash
+PGDATA=/var/lib/postgresql/restore-drill
 sudo -u postgres touch "$PGDATA/recovery.signal"
 ```
 
@@ -132,8 +133,11 @@ Operational notes:
 Start the isolated instance with the approved configuration and a non-production port/socket:
 
 ```bash
+PGDATA=/var/lib/postgresql/restore-drill
 sudo -u postgres pg_ctl -D "$PGDATA" -l /restore-evidence/postgresql.log start
 ```
+
+Ensure `/restore-evidence` exists and is writable by the PostgreSQL OS account before starting the instance.
 
 Check startup and recovery state:
 
