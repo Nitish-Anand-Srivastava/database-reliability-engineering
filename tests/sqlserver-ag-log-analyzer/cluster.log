@@ -1,2 +1,3 @@
 00001334.00002ef4::2026/12/10-12:00:00.100 ERR [RES] SQL Server Availability Group [hadrag] Resource Alive result 0.
 00001334.00002ef4::2026/12/10-12:00:00.250 WARN [RHS] Resource ag IsAlive has indicated failure.
+[Verbose] 000035b8.00001a64::2026/12/10-12:00:01.536 ERR   [RES] SQL Server Availability Group: [hadrag] AG health check failed, logging perf counter data collected so far
