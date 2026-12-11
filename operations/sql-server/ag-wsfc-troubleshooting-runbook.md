@@ -28,6 +28,8 @@ On an elevated PowerShell session, collect the cluster log for the affected node
 Get-ClusterLog -Node <NodeName> -UseLocalTime -Destination C:\Temp\AG-Triage
 ```
 
+For a repeatable read-only collection of cluster nodes, groups, quorum, networks, resources and a recent cluster log, use [the WSFC evidence collector](wsfc-quorum-readonly-collection.ps1). It requires the FailoverClusters module and appropriate cluster permissions; review collection errors and preserve original evidence.
+
 For broader cluster context:
 
 ```powershell
@@ -46,7 +48,7 @@ Use the repository [log analyzer](../../automation/powershell/Invoke-AgLogAnalys
 
 ## 4. First-pass SQL diagnostics
 
-Run [AG health diagnostics](../../platforms/sql-server/diagnostics/ag-health-diagnostics.sql) on each replica. Compare local and remote observations; do not assume one replica's view is complete.
+Run [AG health diagnostics](../../platforms/sql-server/diagnostics/ag-health-diagnostics.sql) on each replica. For per-database failover readiness, log-send/redo queue and replica connectivity snapshots, also run [AG failover-readiness diagnostics](../../platforms/sql-server/diagnostics/ag-failover-readiness.sql), preferably on the primary for the most complete replica view. Compare local and remote observations; do not assume one replica's view is complete.
 
 Review:
 
