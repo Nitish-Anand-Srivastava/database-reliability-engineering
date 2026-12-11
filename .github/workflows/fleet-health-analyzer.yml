@@ -135,6 +135,15 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,oracle]"
+      - name: Grant minimum Oracle catalog visibility to the test collector
+        run: |
+          container_id=$(docker ps --filter ancestor=gvenzl/oracle-free:23-slim-faststart -q | head -n 1)
+          test -n "$container_id"
+          docker exec -i "$container_id" sqlplus -s "sys/Fleet_Test_Only_2026!@FREE as sysdba" <<'SQL'
+          GRANT SELECT ON SYS.V_$DATABASE TO FLEET_TEST;
+          GRANT SELECT ON SYS.V_$INSTANCE TO FLEET_TEST;
+          EXIT;
+          SQL
       - name: Run live Oracle adapter test
         env:
           FLEET_TEST_ORACLE_DSN: "fleet_test/Fleet_Test_Only_2026!@127.0.0.1:1521/FREEPDB1"
