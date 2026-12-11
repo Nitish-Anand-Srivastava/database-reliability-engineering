@@ -117,7 +117,7 @@ function Get-EventCsvEvents {
 $patterns = @(
     @{ Name = 'AG_RESOURCE_ALIVE_FAILURE'; Severity = 'Critical'; Regex = '\[hadrag\].*Resource Alive result 0' },
     @{ Name = 'LEASE_TIMEOUT'; Severity = 'Critical'; Regex = 'lease.*(timeout|expired)|lease.*failed' },
-    @{ Name = 'HEALTH_CHECK_TIMEOUT'; Severity = 'High'; Regex = 'health.?check.*(timeout|expired)|HealthCheckTimeout' },
+    @{ Name = 'HEALTH_CHECK_TIMEOUT'; Severity = 'High'; Regex = 'health.?check.*(timeout|expired|failed)|HealthCheckTimeout' },
     @{ Name = 'LOST_QUORUM'; Severity = 'Critical'; Regex = 'lost quorum|no quorum|quorum.*lost' },
     @{ Name = 'CLUSTER_SERVICE_TERMINATED'; Severity = 'Critical'; Regex = 'Cluster service has terminated|service terminated unexpectedly' },
     @{ Name = 'NODE_UNREACHABLE'; Severity = 'High'; Regex = 'failed to connect to remote endpoint|node.*unreachable|channel to remote endpoint.*closed' },
