@@ -34,6 +34,13 @@ New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $capturedAt = (Get-Date).ToUniversalTime().ToString('o')
 $context = Get-AzContext
 
+function Get-OptionalPropertyValue {
+    param([object] $InputObject, [string] $PropertyName)
+    $property = $InputObject.PSObject.Properties[$PropertyName]
+    if ($null -ne $property) { return $property.Value }
+    return $null
+}
+
 $groups = @(Get-AzSqlDatabaseFailoverGroup -ResourceGroupName $ResourceGroupName -ServerName $ServerName)
 
 $inventory = foreach ($group in $groups) {
@@ -42,7 +49,7 @@ $inventory = foreach ($group in $groups) {
         SubscriptionId               = $context.Subscription.Id
         ResourceGroupName            = $ResourceGroupName
         QueriedServerName             = $ServerName
-        FailoverGroupName            = $group.Name
+        FailoverGroupName            = Get-OptionalPropertyValue $group 'FailoverGroupName'
         PrimaryServerName            = $group.ServerName
         PartnerServerName            = $group.PartnerServerName
         PrimaryLocation              = $group.Location
@@ -51,9 +58,9 @@ $inventory = foreach ($group in $groups) {
         ReplicationState             = $group.ReplicationState
         ReadWriteFailoverPolicy      = $group.ReadWriteFailoverPolicy
         GracePeriodWithDataLossHours = $group.FailoverWithDataLossGracePeriodHours
-        ReadOnlyEndpointTargetServer = $group.ReadOnlyEndpointTargetServer
-        ReadWriteEndpoint            = $group.ReadWriteEndpoint
-        ReadOnlyEndpoint             = $group.ReadOnlyEndpoint
+        ReadOnlyEndpointTargetServer = Get-OptionalPropertyValue $group 'ReadOnlyEndpointTargetServer'
+        ReadWriteEndpoint            = Get-OptionalPropertyValue $group 'ReadWriteEndpoint'
+        ReadOnlyEndpoint             = Get-OptionalPropertyValue $group 'ReadOnlyEndpoint'
         DatabaseNames                = (@($group.DatabaseNames) -join ';')
     }
 }
