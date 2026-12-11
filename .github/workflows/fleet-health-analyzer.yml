@@ -76,7 +76,7 @@ jobs:
       - name: Run live PostgreSQL and MySQL adapter tests as restricted users
         env:
           FLEET_TEST_POSTGRES_DSN: postgresql://fleet_monitor:fleet_monitor_test@127.0.0.1:5432/fleet_test
-          FLEET_TEST_MYSQL_URL: mysql://fleet_monitor:fleet_monitor_test@127.0.0.1:3306/fleet_test
+          FLEET_TEST_MYSQL_URL: mysql://fleet_monitor:fleet_monitor_test@127.0.0.1:3306/
         run: python -m pytest tests/test_live_integration.py -vv
       - name: Compile package
         run: python -m compileall -q src tests
@@ -125,14 +125,14 @@ jobs:
               autocommit=True,
           )
           cursor = connection.cursor()
-          cursor.execute("CREATE LOGIN fleet_monitor WITH PASSWORD='Fleet_Monitor_Test_2026!'")
+          cursor.execute("CREATE LOGIN fleet_monitor WITH PASSWORD='DbR3_Probe!2026'")
           cursor.execute("CREATE USER fleet_monitor FOR LOGIN fleet_monitor")
           cursor.execute("GRANT VIEW SERVER PERFORMANCE STATE TO fleet_monitor")
           connection.close()
           PY
       - name: Run live SQL Server adapter test as restricted user
         env:
-          FLEET_TEST_SQLSERVER_CONNECTION: "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;UID=fleet_monitor;PWD=Fleet_Monitor_Test_2026!;TDS_Version=7.4"
+          FLEET_TEST_SQLSERVER_CONNECTION: "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;UID=fleet_monitor;PWD=DbR3_Probe!2026;TDS_Version=7.4"
         run: python -m pytest tests/test_live_integration.py -vv -k sqlserver
 
   oracle-integration:
@@ -167,7 +167,7 @@ jobs:
           test -n "$container_id"
           docker exec -i "$container_id" sqlplus -s "sys/Fleet_Test_Only_2026!@FREEPDB1 as sysdba" <<'SQL'
           WHENEVER SQLERROR EXIT SQL.SQLCODE
-          CREATE USER FLEET_MONITOR IDENTIFIED BY "Fleet_Monitor_Test_2026!";
+          CREATE USER FLEET_MONITOR IDENTIFIED BY "DbR3_Probe!2026";
           GRANT CREATE SESSION TO FLEET_MONITOR;
           GRANT SELECT ON SYS.V_$DATABASE TO FLEET_MONITOR;
           GRANT SELECT ON SYS.V_$INSTANCE TO FLEET_MONITOR;
@@ -175,7 +175,7 @@ jobs:
           SQL
       - name: Run live Oracle adapter test
         env:
-          FLEET_TEST_ORACLE_DSN: "FLEET_MONITOR/Fleet_Monitor_Test_2026!@127.0.0.1:1521/FREEPDB1"
+          FLEET_TEST_ORACLE_DSN: "FLEET_MONITOR/DbR3_Probe!2026@127.0.0.1:1521/FREEPDB1"
         run: |
           for attempt in $(seq 1 60); do
             if python -c "import socket; socket.create_connection(('127.0.0.1',1521),2).close()" 2>/dev/null; then break; fi
