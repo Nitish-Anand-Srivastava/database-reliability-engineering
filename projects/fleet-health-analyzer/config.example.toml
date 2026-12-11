@@ -1,0 +1,32 @@
+# Copy to config.toml. Keep credentials in environment variables or a secrets manager.
+# Do not commit real connection strings, passwords, tokens or private hostnames.
+
+[[targets]]
+id = "postgres-example"
+engine = "postgresql"
+connection_env = "FLEET_POSTGRES_DSN"
+connect_timeout_seconds = 5
+
+[[targets]]
+id = "aurora-example"
+engine = "aurora_postgresql"
+connection_env = "FLEET_AURORA_DSN"
+connect_timeout_seconds = 5
+
+[[targets]]
+id = "oracle-example"
+engine = "oracle"
+connection_env = "FLEET_ORACLE_DSN"
+connect_timeout_seconds = 5
+
+[[targets]]
+id = "sqlserver-example"
+engine = "sqlserver"
+connection_env = "FLEET_SQLSERVER_CONNECTION"
+connect_timeout_seconds = 5
+
+[[targets]]
+id = "mysql-example"
+engine = "mysql"
+connection_env = "FLEET_MYSQL_URL"
+connect_timeout_seconds = 5

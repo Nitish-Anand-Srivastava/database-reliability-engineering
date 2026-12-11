@@ -95,3 +95,8 @@ When adding new material:
 ## Intentionally preserved legacy areas
 
 Some historical material remains under `archive/` because it may still be useful as reference, but it is **not** the default path for new work. The active opinionated structure is the top-level layout above.
+
+
+## Flagship engineering project: Database Fleet Health Analyzer
+
+A read-only-by-default, multi-engine inventory and baseline health collector is being developed under [projects/fleet-health-analyzer](projects/fleet-health-analyzer/). The initial adapter contract covers PostgreSQL, Aurora PostgreSQL, Oracle, SQL Server, and MySQL, with optional drivers, normalized findings, per-target failure isolation, and offline tests. This is an MVP foundation; consult its README for exact check coverage, permissions, limitations, and validation status. Do not interpret a missing or unevaluated check as a healthy result.

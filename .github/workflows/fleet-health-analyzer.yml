@@ -1,0 +1,156 @@
+name: Fleet Health Analyzer
+
+on:
+  pull_request:
+    paths:
+      - "projects/fleet-health-analyzer/**"
+      - ".github/workflows/fleet-health-analyzer.yml"
+  push:
+    branches: [main]
+    paths:
+      - "projects/fleet-health-analyzer/**"
+      - ".github/workflows/fleet-health-analyzer.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-postgres-mysql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fleet_test
+          POSTGRES_PASSWORD: fleet_test_password
+          POSTGRES_DB: fleet_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fleet_test -d fleet_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: fleet_test_password
+          MYSQL_DATABASE: fleet_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pfleet_test_password"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    defaults:
+      run:
+        working-directory: projects/fleet-health-analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: projects/fleet-health-analyzer/pyproject.toml
+      - name: Install package and database drivers
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,postgresql,mysql]"
+      - name: Run unit tests
+        run: python -m pytest
+      - name: Run live PostgreSQL and MySQL adapter tests
+        env:
+          FLEET_TEST_POSTGRES_DSN: postgresql://fleet_test:fleet_test_password@127.0.0.1:5432/fleet_test
+          FLEET_TEST_MYSQL_URL: mysql://root:fleet_test_password@127.0.0.1:3306/fleet_test
+        run: python -m pytest tests/test_live_integration.py -vv
+      - name: Compile package
+        run: python -m compileall -q src tests
+
+  sqlserver-integration:
+    runs-on: ubuntu-latest
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_PID: Developer
+          SA_PASSWORD: "Fleet_Test_Only_2026!"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "bash -c '</dev/tcp/localhost/1433'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 30
+    defaults:
+      run:
+        working-directory: projects/fleet-health-analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FreeTDS and Python driver
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y freetds-dev freetds-bin tdsodbc unixodbc-dev
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,sqlserver]"
+      - name: Run live SQL Server adapter test
+        env:
+          FLEET_TEST_SQLSERVER_CONNECTION: "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;UID=sa;PWD=Fleet_Test_Only_2026!;TDS_Version=7.4"
+        run: |
+          for attempt in $(seq 1 30); do
+            if python -c "import socket; socket.create_connection(('127.0.0.1',1433),2).close()" 2>/dev/null; then break; fi
+            sleep 10
+          done
+          python -m pytest tests/test_live_integration.py -vv -k sqlserver
+
+  oracle-integration:
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23-slim-faststart
+        env:
+          ORACLE_PASSWORD: "Fleet_Test_Only_2026!"
+          APP_USER: fleet_test
+          APP_USER_PASSWORD: "Fleet_Test_Only_2026!"
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd "healthcheck.sh"
+          --health-interval 20s
+          --health-timeout 10s
+          --health-retries 30
+    defaults:
+      run:
+        working-directory: projects/fleet-health-analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Oracle driver
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,oracle]"
+      - name: Grant minimum Oracle catalog visibility to the test collector
+        run: |
+          container_id=$(docker ps --filter ancestor=gvenzl/oracle-free:23-slim-faststart -q | head -n 1)
+          test -n "$container_id"
+          docker exec -i "$container_id" sqlplus -s "sys/Fleet_Test_Only_2026!@FREEPDB1 as sysdba" <<'SQL'
+          WHENEVER SQLERROR EXIT SQL.SQLCODE
+          GRANT SELECT ON SYS.V_$DATABASE TO FLEET_TEST;
+          GRANT SELECT ON SYS.V_$INSTANCE TO FLEET_TEST;
+          EXIT;
+          SQL
+      - name: Run live Oracle adapter test
+        env:
+          FLEET_TEST_ORACLE_DSN: "fleet_test/Fleet_Test_Only_2026!@127.0.0.1:1521/FREEPDB1"
+        run: |
+          for attempt in $(seq 1 60); do
+            if python -c "import socket; socket.create_connection(('127.0.0.1',1521),2).close()" 2>/dev/null; then break; fi
+            sleep 10
+          done
+          python -m pytest tests/test_live_integration.py -vv -k oracle
