@@ -73,10 +73,10 @@ The MVP reports facts and conservative threshold findings. It does not calculate
 ## Safety and permissions
 
 - Use dedicated read-only monitoring accounts.
-- PostgreSQL/Aurora: grant `CONNECT` to the target database; grant only the monitoring visibility needed for cross-session statistics (for example, `pg_monitor` after reviewing its effective privileges).
-- Oracle: grant only the specific dictionary/dynamic performance view access required by the checks enabled in your deployment. The initial adapter uses basic database/instance views; verify grants in your Oracle release and security model.
-- SQL Server: use a dedicated login with database connectivity and the minimum metadata/DMV permissions needed for the selected checks. The active-session DMV check can be unavailable without additional server-state permissions; this is reported as unknown.
-- MySQL: use a dedicated account with connection and read-only metadata visibility. Do not grant write privileges.
+- PostgreSQL/Aurora: grant `CONNECT` to the target database; the connection-utilization check reads `pg_stat_activity`. The integration test uses the built-in `pg_monitor` role, which is broader than a single-view grant; review its effective privileges against your policy before adopting it. A narrower custom role may omit cross-session details, which must then be reported as not evaluated.
+- Oracle: the initial adapter reads `SYS.V_$DATABASE` and `SYS.V_$INSTANCE`. The integration test account receives `CREATE SESSION` and `SELECT` on only those two views; validate the equivalent grants in your Oracle release and security model.
+- SQL Server: use a dedicated login with database connectivity and the minimum metadata/DMV permissions needed for the selected checks. The SQL Server 2022 integration test grants `VIEW SERVER PERFORMANCE STATE` for `sys.dm_exec_sessions`; older releases may require a different permission. Without it, the active-session check is reported as unknown.
+- MySQL: use a dedicated account with no global or schema-level privileges for the initial metadata/status checks. The integration test account receives only `USAGE`; do not grant write privileges.
 - Network access should be restricted to the analyzer host and approved database endpoints.
 - Reports may reveal database names, versions, topology and operational posture. Treat output as sensitive operational data.
 
@@ -87,7 +87,7 @@ python -m pytest
 python -m compileall -q src tests
 ```
 
-The tests use fakes and do not require live database credentials. Passing unit tests do not substitute for integration tests against each supported database engine and version.
+The unit tests use fakes and do not require live database credentials. The GitHub Actions integration matrix runs against disposable PostgreSQL 16, MySQL 8.4, SQL Server 2022 and Oracle Free 23 services using restricted monitoring identities (PostgreSQL `pg_monitor`, MySQL `USAGE`, SQL Server 2022 `VIEW SERVER PERFORMANCE STATE`, and Oracle `CREATE SESSION` plus two explicit view grants). These tests demonstrate the configured permission contract for those test versions; they do not certify every supported engine release or managed-service policy. Aurora PostgreSQL currently shares the PostgreSQL adapter and has no separate live Aurora integration test.
 
 ## Roadmap
 
