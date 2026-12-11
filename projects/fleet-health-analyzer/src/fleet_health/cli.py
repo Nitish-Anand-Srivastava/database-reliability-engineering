@@ -25,7 +25,7 @@ def _collect(targets: list[Any]) -> list[InventoryRecord]:
         except Exception as exc:  # keep a failed target isolated from the rest of the fleet
             record.status = "failed"
             record.error_code = type(exc).__name__
-            record.error_message = str(exc)
+            record.error_message = "Connection or collection failed; inspect secured collector logs."
         records.append(record)
     return records
 
