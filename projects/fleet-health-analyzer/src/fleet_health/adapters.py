@@ -103,18 +103,31 @@ def _sqlserver(target: Target, connection_string: str) -> tuple[dict[str, Any], 
                           autocommit=False)
     try:
         cur = conn.cursor()
-        version, database, edition, active = _one(
+        version, database, edition = _one(
             cur,
             "SELECT CONVERT(nvarchar(128), SERVERPROPERTY('ProductVersion')), DB_NAME(), "
-            "CONVERT(nvarchar(128), SERVERPROPERTY('Edition')), "
-            "(SELECT COUNT(*) FROM sys.dm_exec_sessions WHERE is_user_process = 1)",
+            "CONVERT(nvarchar(128), SERVERPROPERTY('Edition'))",
         )
-        return (
-            {"version": str(version), "database": str(database), "edition": str(edition),
-             "active_user_sessions": int(active)},
-            [Finding("sqlserver.active_sessions", "info", "Active user sessions collected",
-                     {"active_user_sessions": int(active)})],
-        )
+        attrs = {"version": str(version), "database": str(database), "edition": str(edition)}
+        findings = []
+        try:
+            active = _one(
+                cur,
+                "SELECT COUNT(*) FROM sys.dm_exec_sessions WHERE is_user_process = 1",
+            )[0]
+            attrs["active_user_sessions"] = int(active)
+            findings.append(Finding(
+                "sqlserver.active_sessions", "info", "Active user sessions collected",
+                {"active_user_sessions": int(active)},
+            ))
+        except Exception:
+            findings.append(Finding(
+                "sqlserver.active_sessions_visibility", "unknown",
+                "Active user sessions could not be inspected",
+                recommendation="Review the minimum DMV permissions for this SQL Server version and security policy.",
+                status="not_evaluated",
+            ))
+        return attrs, findings
     finally:
         conn.rollback()
         conn.close()
@@ -140,22 +153,27 @@ def _mysql(target: Target, url: str) -> tuple[dict[str, Any], list[Finding]]:
     try:
         cur = conn.cursor()
         cur.execute("SET TRANSACTION READ ONLY")
-        version, database, read_only, max_connections, threads = _one(
+        version, database, read_only, max_connections = _one(
             cur,
-            "SELECT VERSION(), DATABASE(), @@global.read_only, "
-            "@@global.max_connections, @@global.threads_connected",
+            "SELECT VERSION(), DATABASE(), @@global.read_only, @@global.max_connections",
         )
+        cur.execute("SHOW GLOBAL STATUS LIKE 'Threads_connected'")
+        status_row = cur.fetchone()
+        if status_row is None:
+            raise RuntimeError("MySQL did not return Threads_connected status")
+        threads = int(status_row[1])
+        utilization = threads / int(max_connections) if int(max_connections) else 0
         return (
             {"version": str(version), "database": database, "read_only": bool(read_only),
-             "max_connections": int(max_connections), "threads_connected": int(threads)},
+             "max_connections": int(max_connections), "threads_connected": threads},
             [Finding("mysql.connection_utilization",
-                     "high" if threads / max_connections >= 0.90 else
-                     "medium" if threads / max_connections >= 0.75 else "info",
+                     "high" if utilization >= 0.90 else
+                     "medium" if utilization >= 0.75 else "info",
                      "Current connection utilization",
-                     {"threads_connected": int(threads), "max_connections": int(max_connections),
-                      "utilization_ratio": round(threads / max_connections, 4)},
+                     {"threads_connected": threads, "max_connections": int(max_connections),
+                      "utilization_ratio": round(utilization, 4)},
                      "Review connection pooling and connection lifecycle."
-                     if threads / max_connections >= 0.75 else "")],
+                     if utilization >= 0.75 else "")],
         )
     finally:
         conn.rollback()
