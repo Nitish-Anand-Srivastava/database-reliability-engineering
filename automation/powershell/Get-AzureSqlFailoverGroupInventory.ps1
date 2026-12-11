@@ -26,42 +26,55 @@ $ErrorActionPreference = 'Stop'
 if (-not (Get-Module -ListAvailable -Name Az.Sql)) {
     throw 'Az.Sql is not installed. Install-Module Az.Sql -Scope CurrentUser'
 }
-if (-not (Get-AzContext)) {
+$context = Get-AzContext
+if (-not $context) {
     throw 'No Azure context found. Authenticate first with Connect-AzAccount.'
+}
+
+function Get-OptionalPropertyValue {
+    param([object] $InputObject, [string[]] $PropertyNames)
+    foreach ($propertyName in $PropertyNames) {
+        $property = $InputObject.PSObject.Properties[$propertyName]
+        if ($null -ne $property) { return $property.Value }
+    }
+    return $null
+}
+
+function Get-NestedOptionalPropertyValue {
+    param([object] $InputObject, [string] $ParentName, [string[]] $ChildNames)
+    $parent = Get-OptionalPropertyValue -InputObject $InputObject -PropertyNames @($ParentName)
+    if ($null -eq $parent) { return $null }
+    return Get-OptionalPropertyValue -InputObject $parent -PropertyNames $ChildNames
 }
 
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 $capturedAt = (Get-Date).ToUniversalTime().ToString('o')
-$context = Get-AzContext
-
-function Get-OptionalPropertyValue {
-    param([object] $InputObject, [string] $PropertyName)
-    $property = $InputObject.PSObject.Properties[$PropertyName]
-    if ($null -ne $property) { return $property.Value }
-    return $null
-}
-
 $groups = @(Get-AzSqlDatabaseFailoverGroup -ResourceGroupName $ResourceGroupName -ServerName $ServerName)
 
 $inventory = foreach ($group in $groups) {
+    $databases = @(Get-OptionalPropertyValue -InputObject $group -PropertyNames @('Databases', 'DatabaseNames'))
+    $partnerServers = @(Get-OptionalPropertyValue -InputObject $group -PropertyNames @('PartnerServers'))
+    $partner = if ($partnerServers.Count -gt 0) { $partnerServers[0] } else { $null }
+
     [pscustomobject]@{
-        CapturedAtUtc                = $capturedAt
-        SubscriptionId               = $context.Subscription.Id
-        ResourceGroupName            = $ResourceGroupName
-        QueriedServerName             = $ServerName
-        FailoverGroupName            = Get-OptionalPropertyValue $group 'FailoverGroupName'
-        PrimaryServerName            = $group.ServerName
-        PartnerServerName            = $group.PartnerServerName
-        PrimaryLocation              = $group.Location
-        PartnerLocation              = $group.PartnerLocation
-        ReplicationRole              = $group.ReplicationRole
-        ReplicationState             = $group.ReplicationState
-        ReadWriteFailoverPolicy      = $group.ReadWriteFailoverPolicy
-        GracePeriodWithDataLossHours = $group.FailoverWithDataLossGracePeriodHours
-        ReadOnlyEndpointTargetServer = Get-OptionalPropertyValue $group 'ReadOnlyEndpointTargetServer'
-        ReadWriteEndpoint            = Get-OptionalPropertyValue $group 'ReadWriteEndpoint'
-        ReadOnlyEndpoint             = Get-OptionalPropertyValue $group 'ReadOnlyEndpoint'
-        DatabaseNames                = (@($group.DatabaseNames) -join ';')
+        CapturedAtUtc                    = $capturedAt
+        SubscriptionId                   = $context.Subscription.Id
+        ResourceGroupName                = $ResourceGroupName
+        QueriedServerName                = $ServerName
+        FailoverGroupName                = Get-OptionalPropertyValue $group @('FailoverGroupName', 'Name')
+        LocalServerName                  = Get-OptionalPropertyValue $group @('ServerName')
+        LocalLocation                    = Get-OptionalPropertyValue $group @('Location')
+        ReplicationRole                  = Get-OptionalPropertyValue $group @('ReplicationRole')
+        ReplicationState                 = Get-OptionalPropertyValue $group @('ReplicationState')
+        PartnerServerName                = Get-OptionalPropertyValue $group @('PartnerServerName')
+        PartnerServerResourceId          = Get-OptionalPropertyValue $partner @('Id')
+        PartnerLocation                  = Get-OptionalPropertyValue $partner @('Location')
+        PartnerReplicationRole           = Get-OptionalPropertyValue $partner @('ReplicationRole')
+        ReadWriteFailoverPolicy          = Get-NestedOptionalPropertyValue $group 'ReadWriteEndpoint' @('FailoverPolicy')
+        GracePeriodWithDataLossMinutes   = Get-NestedOptionalPropertyValue $group 'ReadWriteEndpoint' @('FailoverWithDataLossGracePeriodMinutes')
+        ReadOnlyEndpointFailoverPolicy   = Get-NestedOptionalPropertyValue $group 'ReadOnlyEndpoint' @('FailoverPolicy')
+        ReadOnlyEndpointTargetServer     = Get-NestedOptionalPropertyValue $group 'ReadOnlyEndpoint' @('TargetServer')
+        DatabaseResourceIds              = ($databases -join ';')
     }
 }
 
@@ -70,7 +83,7 @@ $jsonPath = Join-Path $OutputDirectory 'failover-groups.json'
 $metadataPath = Join-Path $OutputDirectory 'inventory-metadata.json'
 
 $inventory | Export-Csv -LiteralPath $csvPath -NoTypeInformation -Encoding UTF8
-$inventory | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $jsonPath -Encoding UTF8
+$inventory | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $jsonPath -Encoding UTF8
 [pscustomobject]@{
     CapturedAtUtc      = $capturedAt
     SubscriptionId     = $context.Subscription.Id
