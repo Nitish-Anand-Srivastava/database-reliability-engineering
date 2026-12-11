@@ -15,6 +15,7 @@ This toolkit covers SQL Server Always On Availability Groups (AG), Windows Serve
 - [AG and cluster log analyzer](../../automation/powershell/Invoke-AgLogAnalysis.ps1)
 - [AG diagnostic SQL](diagnostics/ag-health-diagnostics.sql)
 - [Azure SQL Database DR checklist](../azure-sql-database/azure-sql-db-ha-dr-checklist.md)
+- [WSFC state snapshot (read-only PowerShell)](../../automation/powershell/Get-AgWsfcSnapshot.ps1): nodes, groups, resources, networks and quorum configuration.
 - [Azure SQL failover-group inventory (read-only PowerShell)](../../automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1)
 
 ## Published engineering articles
@@ -33,7 +34,7 @@ The accompanying technical series is published on [Database Internal Mechanism](
 
 ## Safety model
 
-All diagnostics are read-only unless explicitly documented otherwise. The log analyzer reads files and writes reports only to the output directory. The Azure SQL inventory script queries failover-group metadata and exports CSV/JSON; it does not switch roles or modify resources. Neither tool restarts services, moves roles, forces quorum, changes AG configuration, resumes data movement, or initiates failover.
+All diagnostics are read-only unless explicitly documented otherwise. The log analyzer reads files and writes reports only to the output directory. The Azure SQL inventory script queries failover-group metadata and exports CSV/JSON; it does not switch roles or modify resources. The WSFC snapshot script reads cluster state and exports CSV/JSON; it does not alter quorum, node weights, resources or group ownership. Neither tool restarts services, moves roles, forces quorum, changes AG configuration, resumes data movement, or initiates failover.
 
 Always capture evidence before remediation. Validate the exact SQL Server version, Windows Server version, AG topology, cluster design, and business RPO/RTO before applying a runbook.
 
