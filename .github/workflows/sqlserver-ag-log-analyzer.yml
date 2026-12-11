@@ -35,14 +35,14 @@ jobs:
         shell: pwsh
         run: |
           $output = Join-Path $env:RUNNER_TEMP 'ag-log-analysis'
-          $args = @{
+          $parameters = @{
             ClusterLogPath = './tests/sqlserver-ag-log-analyzer/cluster.log'
             SqlErrorLogPath = './tests/sqlserver-ag-log-analyzer/ERRORLOG'
             WindowsEventCsvPath = './tests/sqlserver-ag-log-analyzer/System.csv'
             OutputDirectory = $output
             CorrelationWindowMinutes = 2
           }
-          ./automation/powershell/Invoke-AgLogAnalysis.ps1 @args
+          ./automation/powershell/Invoke-AgLogAnalysis.ps1 @parameters
           $findings = Import-Csv (Join-Path $output 'findings.csv')
           $timeline = Import-Csv (Join-Path $output 'timeline.csv')
           if (-not ($findings.Finding -contains 'AG_RESOURCE_ALIVE_FAILURE')) { throw 'AG resource failure marker was not detected.' }
