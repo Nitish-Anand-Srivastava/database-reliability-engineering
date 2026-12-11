@@ -11,6 +11,7 @@ This toolkit covers SQL Server Always On Availability Groups (AG), Windows Serve
 ## Toolkit
 
 - [AG/WSFC troubleshooting runbook](../../operations/sql-server/ag-wsfc-troubleshooting-runbook.md)
+- [AGDiag evidence collection and analyzer boundaries](../../operations/sql-server/agdiag-evidence-collection.md)
 - [AG and cluster log analyzer](../../automation/powershell/Invoke-AgLogAnalysis.ps1)
 - [AG diagnostic SQL](diagnostics/ag-health-diagnostics.sql)
 - [Azure SQL Database DR checklist](../azure-sql-database/azure-sql-db-ha-dr-checklist.md)
