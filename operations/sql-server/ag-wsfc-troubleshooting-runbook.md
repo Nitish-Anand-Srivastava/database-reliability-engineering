@@ -42,7 +42,7 @@ Export relevant Windows event channels around the incident window (System, Appli
 
 Collect SQL Server ERRORLOG and relevant archived ERRORLOG files from every replica. Also preserve system_health XEL files and Always On health diagnostics when available.
 
-Use the repository [log analyzer](../../automation/powershell/Invoke-AgLogAnalysis.ps1) to correlate text cluster logs, SQL ERRORLOG text and exported Windows event CSV files. Treat its pattern matches as leads, not definitive root-cause findings.
+Use the repository [log analyzer](../../automation/powershell/Invoke-AgLogAnalysis.ps1) to correlate text cluster logs, SQL ERRORLOG text and exported Windows event CSV files. Treat its pattern matches as leads, not definitive root-cause findings. For a complete evidence workflow, use [AGDiag evidence collection and analyzer boundaries](agdiag-evidence-collection.md); this repository analyzer does not parse native EVTX or XEL files and is not an AGDiag replacement.
 
 ## 4. First-pass SQL diagnostics
 
