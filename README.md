@@ -1,4 +1,14 @@
+![Database Reliability Engineering](https://databaseinternalmechanism.com/wp-content/uploads/2026/12/database-reliability-engineering-logo.png?w=300)
+
 # Database Reliability Engineering
+
+**Engineering reliable, resilient and observable data platforms.**
+
+[Publication website](https://databaseinternalmechanism.com/) · [Knowledge archive](https://databaseinternalmechanism.com/articles/)
+
+> Build reliable. Secure by design. Operate with observability.
+
+---
 
 This repository is now organized as a **hands-on senior DBRE toolkit** centered on:
 
