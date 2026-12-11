@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1'
+      - 'automation/powershell/Get-AgWsfcSnapshot.ps1'
       - '.github/workflows/azure-sql-inventory.yml'
 
 jobs:
