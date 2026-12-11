@@ -123,13 +123,12 @@ Connect directly to the promoted instance or writer endpoint using a controlled 
 ```sql
 SELECT pg_is_in_recovery() AS is_standby,
        pg_current_wal_lsn() AS current_wal_lsn,
-       pg_control_system().system_identifier AS system_identifier,
        current_setting('server_version') AS server_version,
        inet_server_addr() AS server_address,
        now() AS observed_at;
 ```
 
-Expected for the new primary: `is_standby = false`. Confirm the system identifier and cluster identity match the expected service. Use the HA manager or managed-service control plane to confirm there is exactly one authoritative writer.
+Expected for the new primary: `is_standby = false`. Confirm cluster identity using the HA manager or managed-service control plane and its trusted cluster metadata; do not assume the SQL role used for this check can read PostgreSQL control-file functions. Use the HA manager or managed-service control plane to confirm there is exactly one authoritative writer.
 
 Perform a non-persistent write-path check in an approved application schema. This transaction must be rolled back:
 
