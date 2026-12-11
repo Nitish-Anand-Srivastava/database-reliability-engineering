@@ -61,12 +61,15 @@ jobs:
         run: python -m pytest
       - name: Create least-privilege PostgreSQL and MySQL monitoring users
         run: |
-          PGPASSWORD=fleet_test_password psql -h 127.0.0.1 -U fleet_test -d fleet_test -v ON_ERROR_STOP=1 <<'SQL'
+          postgres_id=$(docker ps --filter ancestor=postgres:16 -q | head -n 1)
+          mysql_id=$(docker ps --filter ancestor=mysql:8.4 -q | head -n 1)
+          test -n "$postgres_id" && test -n "$mysql_id"
+          docker exec -i "$postgres_id" psql -U fleet_test -d fleet_test -v ON_ERROR_STOP=1 <<'SQL'
           CREATE ROLE fleet_monitor LOGIN PASSWORD 'fleet_monitor_test';
           GRANT CONNECT ON DATABASE fleet_test TO fleet_monitor;
           GRANT pg_monitor TO fleet_monitor;
           SQL
-          mysql --protocol=tcp -h 127.0.0.1 -uroot -pfleet_test_password <<'SQL'
+          docker exec -i "$mysql_id" mysql -uroot -pfleet_test_password <<'SQL'
           CREATE USER 'fleet_monitor'@'%' IDENTIFIED BY 'fleet_monitor_test';
           GRANT USAGE ON *.* TO 'fleet_monitor'@'%';
           SQL
@@ -114,7 +117,19 @@ jobs:
             if python -c "import socket; socket.create_connection(('127.0.0.1',1433),2).close()" 2>/dev/null; then break; fi
             sleep 10
           done
-          /opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P 'Fleet_Test_Only_2026!' -C -b -Q "CREATE LOGIN fleet_monitor WITH PASSWORD='Fleet_Monitor_Test_2026!'; USE master; CREATE USER fleet_monitor FOR LOGIN fleet_monitor; GRANT VIEW SERVER PERFORMANCE STATE TO fleet_monitor;"
+          python - <<'PY'
+          import pyodbc
+          connection = pyodbc.connect(
+              "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;"
+              "UID=sa;PWD=Fleet_Test_Only_2026!;TDS_Version=7.4",
+              autocommit=True,
+          )
+          cursor = connection.cursor()
+          cursor.execute("CREATE LOGIN fleet_monitor WITH PASSWORD='Fleet_Monitor_Test_2026!'")
+          cursor.execute("CREATE USER fleet_monitor FOR LOGIN fleet_monitor")
+          cursor.execute("GRANT VIEW SERVER PERFORMANCE STATE TO fleet_monitor")
+          connection.close()
+          PY
       - name: Run live SQL Server adapter test as restricted user
         env:
           FLEET_TEST_SQLSERVER_CONNECTION: "DRIVER=FreeTDS;SERVER=127.0.0.1;PORT=1433;DATABASE=master;UID=fleet_monitor;PWD=Fleet_Monitor_Test_2026!;TDS_Version=7.4"
@@ -127,8 +142,6 @@ jobs:
         image: gvenzl/oracle-free:23-slim-faststart
         env:
           ORACLE_PASSWORD: "Fleet_Test_Only_2026!"
-          APP_USER: fleet_test
-          APP_USER_PASSWORD: "Fleet_Test_Only_2026!"
         ports:
           - 1521:1521
         options: >-
@@ -154,13 +167,15 @@ jobs:
           test -n "$container_id"
           docker exec -i "$container_id" sqlplus -s "sys/Fleet_Test_Only_2026!@FREEPDB1 as sysdba" <<'SQL'
           WHENEVER SQLERROR EXIT SQL.SQLCODE
-          GRANT SELECT ON SYS.V_$DATABASE TO FLEET_TEST;
-          GRANT SELECT ON SYS.V_$INSTANCE TO FLEET_TEST;
+          CREATE USER FLEET_MONITOR IDENTIFIED BY "Fleet_Monitor_Test_2026!";
+          GRANT CREATE SESSION TO FLEET_MONITOR;
+          GRANT SELECT ON SYS.V_$DATABASE TO FLEET_MONITOR;
+          GRANT SELECT ON SYS.V_$INSTANCE TO FLEET_MONITOR;
           EXIT;
           SQL
       - name: Run live Oracle adapter test
         env:
-          FLEET_TEST_ORACLE_DSN: "fleet_test/Fleet_Test_Only_2026!@127.0.0.1:1521/FREEPDB1"
+          FLEET_TEST_ORACLE_DSN: "FLEET_MONITOR/Fleet_Monitor_Test_2026!@127.0.0.1:1521/FREEPDB1"
         run: |
           for attempt in $(seq 1 60); do
             if python -c "import socket; socket.create_connection(('127.0.0.1',1521),2).close()" 2>/dev/null; then break; fi
