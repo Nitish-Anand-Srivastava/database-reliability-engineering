@@ -110,6 +110,7 @@ The repository now includes a dedicated SQL Server and Azure SQL workstream:
 - [AG health diagnostic SQL](platforms/sql-server/diagnostics/ag-health-diagnostics.sql): read-only replica, database, queue and endpoint snapshot.
 - [AG/WSFC log analyzer](automation/powershell/Invoke-AgLogAnalysis.ps1): correlates text CLUSTER.LOG and SQL ERRORLOG with exported Windows event CSV files.
 - [Azure SQL Database HA/DR checklist](platforms/azure-sql-database/azure-sql-db-ha-dr-checklist.md): zone redundancy, geo-replication, failover groups and application recovery.
+- [WSFC state snapshot](automation/powershell/Get-AgWsfcSnapshot.ps1): read-only node, group, resource, network and quorum evidence export.
 - [Azure SQL failover-group inventory](automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1): read-only Az.Sql inventory with CSV/JSON evidence exports.
 - [SQL Server engineering article series](platforms/sql-server/README.md#published-engineering-articles): nine published operational deep dives.
 
