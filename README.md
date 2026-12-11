@@ -29,7 +29,7 @@ This repository is now organized as a **hands-on senior DBRE toolkit** centered 
 |-- migrations/        Migration runbooks, cloud migration assets, and project migrations
 |-- observability/     Monitoring assets, dashboards, alerts, and database observability references
 |-- operations/        Runbooks, standards, maintenance, backup, replication, and failover content
-|-- platforms/         Engine and platform-specific DBRE toolkits, with Aurora PostgreSQL as the primary path
+|-- platforms/         Engine and platform-specific DBRE toolkits (Aurora PostgreSQL, SQL Server, Azure SQL Database)
 |-- reference/         Architecture notes, repository guidance, case studies, and supporting reference material
 `-- archive/           Legacy or lower-priority content preserved intentionally but no longer the default authoring path
 ```
@@ -100,3 +100,15 @@ Some historical material remains under `archive/` because it may still be useful
 ## Flagship engineering project: Database Fleet Health Analyzer
 
 A read-only-by-default, multi-engine inventory and baseline health collector is being developed under [projects/fleet-health-analyzer](projects/fleet-health-analyzer/). The initial adapter contract covers PostgreSQL, Aurora PostgreSQL, Oracle, SQL Server, and MySQL, with optional drivers, normalized findings, per-target failure isolation, and offline tests. This is an MVP foundation; consult its README for exact check coverage, permissions, limitations, and validation status. Do not interpret a missing or unevaluated check as a healthy result.
+
+## SQL Server / Azure SQL reliability engineering
+
+The repository now includes a dedicated SQL Server and Azure SQL workstream:
+
+- [SQL Server reliability toolkit](platforms/sql-server/): Always On AG and WSFC troubleshooting.
+- [AG / WSFC troubleshooting runbook](operations/sql-server/ag-wsfc-troubleshooting-runbook.md): evidence collection, lease/health-check triage, quorum, endpoints, listeners and failover decision gates.
+- [AG health diagnostic SQL](platforms/sql-server/diagnostics/ag-health-diagnostics.sql): read-only replica, database, queue and endpoint snapshot.
+- [AG/WSFC log analyzer](automation/powershell/Invoke-AgLogAnalysis.ps1): correlates text CLUSTER.LOG and SQL ERRORLOG with exported Windows event CSV files.
+- [Azure SQL Database HA/DR checklist](platforms/azure-sql-database/azure-sql-db-ha-dr-checklist.md): zone redundancy, geo-replication, failover groups and application recovery.
+
+Azure SQL Database PaaS is treated separately from SQL Server on WSFC/Azure VMs. The tools are diagnostic-only; they do not trigger failover, force quorum, resume data movement or change production configuration.
