@@ -12,6 +12,8 @@ on:
     branches: [main]
     paths:
       - 'automation/powershell/Invoke-AgLogAnalysis.ps1'
+      - 'operations/sql-server/wsfc-quorum-readonly-collection.ps1'
+      - 'platforms/azure-sql-database/automation/Get-AzureSqlHaDrInventory.ps1'
       - 'tests/sqlserver-ag-log-analyzer/**'
       - '.github/workflows/sqlserver-ag-log-analyzer.yml'
 
