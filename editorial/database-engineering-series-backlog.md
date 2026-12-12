@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 39 published; 4 covered by existing site articles; 57 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 42 published; 4 covered by existing site articles; 54 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -60,9 +60,9 @@
 2. **How Connection Pooling Changes Database Throughput** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-connection-pooling-changes-database-throughput-sizing-queueing/)
 3. **Why More CPU Does Not Always Mean Better Database Performance** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/why-more-cpu-does-not-always-mean-better-database-performance/)
 4. **Buffer Cache vs Operating System Page Cache** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/buffer-cache-vs-operating-system-page-cache-database-reads/)
-5. **How Database Lock Contention Limits Scalability** — PLANNED
-6. **MVCC Internals: PostgreSQL vs Oracle vs MySQL** — PLANNED
-7. **WAL, Redo and Transaction Logs: How Databases Guarantee Durability** — PLANNED
+5. **How Database Lock Contention Limits Scalability** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-database-lock-contention-limits-scalability-blocking-hot-rows-throughput/)
+6. **MVCC Internals: PostgreSQL vs Oracle vs MySQL** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/mvcc-internals-postgresql-vs-oracle-vs-mysql/)
+7. **WAL, Redo and Transaction Logs: How Databases Guarantee Durability** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/wal-redo-transaction-logs-how-databases-guarantee-durability/)
 8. **Why Long-Running Transactions Degrade Database Performance** — PLANNED
 9. **Checkpoints, Dirty Pages and Write Amplification** — PLANNED
 10. **How Indexes Affect Read and Write Performance at Scale** — PLANNED
