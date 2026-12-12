@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 21 published; 3 covered by existing site articles; 76 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 24 published; 4 covered by existing site articles; 72 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -35,13 +35,13 @@
 10. **TimescaleDB vs InfluxDB: Time-Series Database Architecture** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/timescaledb-vs-influxdb-time-series-database-architecture/)
 11. **CockroachDB vs YugabyteDB vs TiDB: Distributed SQL Compared** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/cockroachdb-vs-yugabytedb-vs-tidb-distributed-sql-compared/)
 12. **SQL Server vs PostgreSQL: Enterprise Workload Selection** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/sql-server-vs-postgresql-enterprise-workload-selection/)
-13. **Aurora PostgreSQL vs RDS PostgreSQL vs PostgreSQL on EC2** — PLANNED
-14. **Azure SQL Database vs Managed Instance vs SQL Server on Azure VM** — PLANNED
-15. **One Application, Multiple Databases: Designing Polyglot Persistence** — PLANNED
+13. **Aurora PostgreSQL vs RDS PostgreSQL vs PostgreSQL on EC2** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aurora-postgresql-vs-rds-postgresql-vs-postgresql-on-ec2/)
+14. **Azure SQL Database vs Managed Instance vs SQL Server on Azure VM** — COVERED BY EXISTING ARTICLE · [Azure SQL Database vs Managed Instance vs SQL Server on Azure VM: DBA Decision Guide](https://databaseinternalmechanism.com/2026/12/11/azure-sql-database-managed-instance-sql-server-vm-dba-comparison/)
+15. **One Application, Multiple Databases: Designing Polyglot Persistence** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/one-application-multiple-databases-designing-polyglot-persistence/)
 
 ## Series 3: Real-World Database System Design
 
-1. **Designing a Banking Transaction Database** — PLANNED
+1. **Designing a Banking Transaction Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-a-banking-transaction-database/)
 2. **Designing a Crypto Exchange Database** — PLANNED
 3. **Designing a Payment Processing Database** — PLANNED
 4. **Designing a Wallet and Double-Entry Ledger System** — PLANNED
