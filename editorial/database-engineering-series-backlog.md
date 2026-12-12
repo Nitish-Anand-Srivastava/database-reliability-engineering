@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 30 published; 4 covered by existing site articles; 66 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 36 published; 4 covered by existing site articles; 60 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -46,12 +46,12 @@
 3. **Designing a Payment Processing Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-payment-processing-database-authorizations-captures-refunds-reconciliation/)
 4. **Designing a Wallet and Double-Entry Ledger System** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-wallet-double-entry-ledger-balances-holds-reversals/)
 5. **Designing an E-commerce Database for 10 Million Users** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-ecommerce-database-10-million-users-orders-inventory-checkout/)
-6. **Designing a Food Delivery Database** — PLANNED
-7. **Designing a Ride-Hailing Database** — PLANNED
-8. **Designing a Social Media Feed Database** — PLANNED
-9. **Designing a Messaging Platform Database** — PLANNED
-10. **Designing a Multi-Tenant SaaS Database** — PLANNED
-11. **Designing a Real-Time Analytics Platform** — PLANNED
+6. **Designing a Food Delivery Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-food-delivery-database-orders-dispatch-menus-live-tracking/)
+7. **Designing a Ride-Hailing Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-ride-hailing-database-trips-driver-matching-geospatial/)
+8. **Designing a Social Media Feed Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-social-media-feed-database-fanout-ranking-read-models/)
+9. **Designing a Messaging Platform Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-messaging-platform-database-conversations-delivery-read-state/)
+10. **Designing a Multi-Tenant SaaS Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-multi-tenant-saas-database-isolation-noisy-neighbours-lifecycle/)
+11. **Designing a Real-Time Analytics Platform** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-real-time-analytics-platform-ingestion-stream-processing-serving/)
 12. **Designing a Global Database Architecture** — PLANNED
 
 ## Series 4: Database Internals Under Pressure
