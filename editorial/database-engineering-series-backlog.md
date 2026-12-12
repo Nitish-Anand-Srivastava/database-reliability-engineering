@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 24 published; 4 covered by existing site articles; 72 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 30 published; 4 covered by existing site articles; 66 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -42,10 +42,10 @@
 ## Series 3: Real-World Database System Design
 
 1. **Designing a Banking Transaction Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-a-banking-transaction-database/)
-2. **Designing a Crypto Exchange Database** — PLANNED
-3. **Designing a Payment Processing Database** — PLANNED
-4. **Designing a Wallet and Double-Entry Ledger System** — PLANNED
-5. **Designing an E-commerce Database for 10 Million Users** — PLANNED
+2. **Designing a Crypto Exchange Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-a-crypto-exchange-database-orders-trades-balances-ledger/)
+3. **Designing a Payment Processing Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-payment-processing-database-authorizations-captures-refunds-reconciliation/)
+4. **Designing a Wallet and Double-Entry Ledger System** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-wallet-double-entry-ledger-balances-holds-reversals/)
+5. **Designing an E-commerce Database for 10 Million Users** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-ecommerce-database-10-million-users-orders-inventory-checkout/)
 6. **Designing a Food Delivery Database** — PLANNED
 7. **Designing a Ride-Hailing Database** — PLANNED
 8. **Designing a Social Media Feed Database** — PLANNED
@@ -56,8 +56,8 @@
 
 ## Series 4: Database Internals Under Pressure
 
-1. **What Happens Inside a Database When 10,000 Queries Arrive Simultaneously?** — PLANNED
-2. **How Connection Pooling Changes Database Throughput** — PLANNED
+1. **What Happens Inside a Database When 10,000 Queries Arrive Simultaneously?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-internals-10000-queries-simultaneously/)
+2. **How Connection Pooling Changes Database Throughput** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-connection-pooling-changes-database-throughput-sizing-queueing/)
 3. **Why More CPU Does Not Always Mean Better Database Performance** — PLANNED
 4. **Buffer Cache vs Operating System Page Cache** — PLANNED
 5. **How Database Lock Contention Limits Scalability** — PLANNED
