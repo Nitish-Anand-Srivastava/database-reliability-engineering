@@ -1,0 +1,11 @@
+flowchart TD
+ A[Select recovery scenario and restore point] --> B[Isolated account and network]
+ B --> C[Recover keys identity and configuration]
+ C --> D[Restore database and logs]
+ D --> E[Engine integrity checks]
+ E --> F[Business invariants and application smoke tests]
+ F --> G[Measure actual RPO and RTO]
+ G --> H{All acceptance gates pass?}
+ H -- No --> I[Record defect owner and remediation]
+ I --> A
+ H -- Yes --> J[Capture evidence and securely clean up]
