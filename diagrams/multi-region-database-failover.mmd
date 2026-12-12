@@ -1,0 +1,9 @@
+flowchart LR
+ A[Region A primary writer] -->|Asynchronous replication| B[Region B standby or replica]
+ A --> C[Application traffic in Region A]
+ B --> D[Regional application capacity]
+ E[Disaster declaration and fencing] --> F[Promote eligible secondary]
+ F --> G[Update routing and reconnect clients]
+ G --> H[Validate consistency and business invariants]
+ H --> I[Reconcile unreplicated acknowledged work]
+ I --> J[Restore redundancy and failback plan]

@@ -1,0 +1,17 @@
+flowchart TD
+ A[User-visible latency or errors] --> B[Decompose app pool network DB execution]
+ B --> C{Where is time spent?}
+ C -->|Pool wait| D[Inspect pool queue and session limits]
+ C -->|Network| E[Inspect DNS TLS routes and proxy]
+ C -->|Database| F[Inspect waits query plans and resource queues]
+ F --> G{Dominant constraint?}
+ G -->|CPU| H[SQL efficiency concurrency parallelism]
+ G -->|I/O| I[Read write latency throughput cache]
+ G -->|Locks| J[Blocking graph transaction duration hot keys]
+ G -->|Replication| K[WAL redo apply lag and conflicts]
+ D --> L[Controlled change and validate SLI]
+ E --> L
+ H --> L
+ I --> L
+ J --> L
+ K --> L

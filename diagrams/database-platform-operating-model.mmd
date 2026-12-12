@@ -1,0 +1,11 @@
+flowchart TB
+ A[Engineering teams and workload owners] --> B[Database platform service catalog]
+ B --> C[Self-service APIs and IaC templates]
+ C --> D[Policy guardrails: identity network encryption backups]
+ D --> E[Database services]
+ E --> F[Observability and SLOs]
+ F --> G[Capacity incident and lifecycle workflows]
+ G --> B
+ H[Security and compliance] --> D
+ I[FinOps] --> C
+ J[Architecture governance] --> B
