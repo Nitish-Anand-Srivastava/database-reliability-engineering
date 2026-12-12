@@ -2,9 +2,9 @@
 
 **Target:** 100 substantive technical articles across eight connected series.
 
-**Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Promote published articles on LinkedIn in a paced sequence.
+**Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 6 published; 94 planned. The first six articles in the programme are live.
+**Progress:** 9 published; 3 covered by existing site articles; 88 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -13,13 +13,13 @@
 3. **Designing a Database Architecture for 10x Traffic Growth** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-database-architecture-10x-traffic-growth/)
 4. **Vertical vs Horizontal Database Scaling: Where Is the Breaking Point?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/vertical-vs-horizontal-database-scaling-breaking-point/)
 5. **Database Capacity Planning: Modelling 100K, 500K and 1M Operations per Second** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-capacity-planning-100k-500k-1m-operations-per-second/)
-6. **Database Connection Storms: Why Systems Collapse Under Traffic** — PLANNED
-7. **Read Scaling: Replicas, Caching or Query Optimization?** — PLANNED
-8. **Write Scaling: Partitioning, Sharding or Distributed SQL?** — PLANNED
-9. **Handling Traffic Spikes Without Overprovisioning** — PLANNED
+6. **Database Connection Storms: Why Systems Collapse Under Traffic** — COVERED BY EXISTING ARTICLE · [Database Connection Management: Pooling, Proxies, Retries and Connection Storms](https://databaseinternalmechanism.com/2026/12/11/database-connection-management-pooling-proxies-retries/)
+7. **Read Scaling: Replicas, Caching or Query Optimization?** — COVERED BY EXISTING ARTICLE · [Database Read Replicas: Read Scaling, Staleness and Routing Patterns](https://databaseinternalmechanism.com/2026/12/11/database-read-replicas-read-scaling-staleness-routing/)
+8. **Write Scaling: Partitioning, Sharding or Distributed SQL?** — COVERED BY EXISTING ARTICLES · [Designing a Database Architecture for 10x Traffic Growth](https://databaseinternalmechanism.com/2026/12/12/designing-database-architecture-10x-traffic-growth/) · [Vertical vs Horizontal Database Scaling: Where Is the Breaking Point?](https://databaseinternalmechanism.com/2026/12/12/vertical-vs-horizontal-database-scaling-breaking-point/)
+9. **Handling Database Traffic Spikes Without Overprovisioning** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/handling-database-traffic-spikes-without-overprovisioning/)
 10. **Designing Databases for Flash Sales and Sudden Traffic Surges** — PLANNED
-11. **Database Backpressure: Protecting the Database During Overload** — PLANNED
-12. **Database Autoscaling: What Can Actually Scale Automatically?** — PLANNED
+11. **Database Backpressure: Protecting the Database During Overload** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-backpressure-protecting-database-during-overload/)
+12. **Database Autoscaling: What Can Actually Scale Automatically?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-autoscaling-what-can-actually-scale-automatically/)
 
 ## Series 2: Choosing the Right Database
 
@@ -142,7 +142,7 @@ Before publishing each article:
 6. Link only relevant, existing repository assets. Test code in a disposable environment before describing it as tested.
 7. Check heading hierarchy, image alt text, canonical URL, SEO description and Article schema.
 8. Publish with subscriber email suppression unless a separate newsletter campaign is deliberately approved.
-9. Schedule a concise LinkedIn post that adds a technical insight rather than merely announcing a link.
+9. Maintain the single series-level LinkedIn announcement; do not create individual article promotions unless explicitly requested.
 
 ## Diagram assets
 
