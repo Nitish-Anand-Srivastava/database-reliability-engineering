@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 45 published; 4 covered by existing site articles; 51 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 65 published; 4 covered by existing site articles; 31 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -66,33 +66,33 @@
 8. **Why Long-Running Transactions Degrade Database Performance** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/why-long-running-transactions-degrade-database-performance/)
 9. **Checkpoints, Dirty Pages and Write Amplification** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/checkpoints-dirty-pages-write-amplification-database-engines/)
 10. **How Indexes Affect Read and Write Performance at Scale** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-database-indexes-affect-read-write-performance-at-scale/)
-11. **PostgreSQL Vacuum, Bloat and Storage Reclamation** — PLANNED
-12. **Query Plan Instability and Parameter-Sensitive Workloads** — PLANNED
+11. **PostgreSQL Vacuum, Bloat and Storage Reclamation** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/postgresql-vacuum-bloat-storage-reclamation-operational-guide/)
+12. **Query Plan Instability and Parameter-Sensitive Workloads** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/query-plan-instability-parameter-sensitive-workloads/)
 
 ## Series 5: Database Architecture Patterns and Anti-Patterns
 
-1. **CQRS: When to Separate Read and Write Models** — PLANNED
-2. **Event Sourcing: When Immutable Events Make Sense** — PLANNED
-3. **Sharding: Choosing a Shard Key That Will Not Become a Bottleneck** — PLANNED
-4. **Partitioning: Designing a Lifecycle-Aware Partition Strategy** — PLANNED
-5. **Read Replicas: Replication Lag and Consistency Implications** — PLANNED
-6. **Caching Patterns: Cache-Aside, Write-Through and Write-Behind** — PLANNED
-7. **Transactional Outbox: Reliable Database-to-Event Publishing** — PLANNED
-8. **Saga Pattern: Managing Distributed Business Transactions** — PLANNED
-9. **Multi-Tenancy: Shared Database vs Database per Tenant** — PLANNED
-10. **Data Archival: Managing Large Historical Datasets** — PLANNED
-11. **Hot and Cold Data: Designing Storage Tiers** — PLANNED
-12. **Database Federation: When Multiple Databases Must Work Together** — PLANNED
+1. **CQRS: When to Separate Read and Write Models** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/cqrs-when-to-separate-read-and-write-models/)
+2. **Event Sourcing: When Immutable Events Make Sense** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/event-sourcing-when-immutable-events-make-sense/)
+3. **Sharding: Choosing a Shard Key That Will Not Become a Bottleneck** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/sharding-choosing-shard-key-without-bottleneck/)
+4. **Partitioning: Designing a Lifecycle-Aware Partition Strategy** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/partitioning-lifecycle-aware-database-partition-strategy/)
+5. **Read Replicas: Replication Lag and Consistency Implications** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/read-replicas-replication-lag-read-routing-consistency/)
+6. **Caching Patterns: Cache-Aside, Write-Through and Write-Behind** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-caching-patterns-cache-aside-write-through-write-behind/)
+7. **Transactional Outbox: Reliable Database-to-Event Publishing** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/transactional-outbox-reliable-database-event-publishing/)
+8. **Saga Pattern: Managing Distributed Business Transactions** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/saga-pattern-managing-distributed-business-transactions/)
+9. **Multi-Tenancy: Shared Database vs Database per Tenant** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/multi-tenancy-shared-schema-database-per-tenant-design/)
+10. **Data Archival: Managing Large Historical Datasets** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/data-archival-managing-large-historical-datasets/)
+11. **Hot and Cold Data: Designing Storage Tiers** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/hot-and-cold-data-designing-storage-tiers-database-workloads/)
+12. **Database Federation: When Multiple Databases Must Work Together** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-federation-when-multiple-databases-must-work-together/)
 
 ## Series 6: Cloud Database Architecture Comparisons
 
-1. **Aurora PostgreSQL vs AlloyDB vs Azure Database for PostgreSQL** — PLANNED
+1. **Aurora PostgreSQL vs AlloyDB vs Azure Database for PostgreSQL** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aurora-postgresql-vs-alloydb-vs-azure-database-for-postgresql/)
 2. **DynamoDB vs Azure Cosmos DB vs Google Cloud Firestore** — PLANNED
-3. **AWS RDS vs Azure SQL vs Google Cloud SQL** — PLANNED
-4. **Amazon Redshift vs Microsoft Fabric Warehouse vs BigQuery** — PLANNED
-5. **Aurora Serverless vs Azure SQL Serverless: Workload Fit and Trade-Offs** — PLANNED
-6. **Designing Global Database Architectures Across AWS, Azure and GCP** — PLANNED
-7. **Cloud Database Failover: What Happens During a Regional Outage?** — PLANNED
+3. **AWS RDS vs Azure SQL vs Google Cloud SQL** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aws-rds-vs-azure-sql-vs-google-cloud-sql-managed-relational-databases/)
+4. **Amazon Redshift vs Microsoft Fabric Warehouse vs BigQuery** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/amazon-redshift-vs-microsoft-fabric-warehouse-vs-bigquery/)
+5. **Aurora Serverless vs Azure SQL Serverless: Workload Fit and Trade-Offs** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aurora-serverless-vs-azure-sql-serverless-workload-fit-tradeoffs/)
+6. **Designing Global Database Architectures Across AWS, Azure and GCP** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-global-database-architectures-across-aws-azure-gcp/)
+7. **Cloud Database Failover: What Happens During a Regional Outage?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/cloud-database-failover-what-happens-during-regional-outage/)
 8. **Managed Database vs Self-Managed Database on Kubernetes** — PLANNED
 9. **Cloud Database Networking: PrivateLink, Private Endpoints and PSC** — PLANNED
 10. **Database FinOps: Comparing Equivalent Workloads Across Clouds** — PLANNED
