@@ -4,7 +4,7 @@ This is the **primary Aurora PostgreSQL working area** for the repository.
 
 ## Knowledge Hub and implementation links
 
-The [Database Reliability Engineering Knowledge Hub](https://databaseinternalmechanism.com/) publishes architecture explanations, PostgreSQL/Aurora engineering guides and operational trade-offs. Browse the [article archive](https://databaseinternalmechanism.com/articles/) and the repository's [article-to-code map](../../../docs/ARTICLE-MAP.md) for verified guide-to-asset relationships. Add article-specific links here only after the guide is published and its canonical URL is confirmed.
+The [Database Reliability Engineering Knowledge Hub](https://databaseinternalmechanism.com/) publishes architecture explanations, PostgreSQL/Aurora engineering guides and operational trade-offs. Browse the [article archive](https://databaseinternalmechanism.com/articles/) and the repository's [article-to-code map](../../docs/ARTICLE-MAP.md) for verified guide-to-asset relationships. Add article-specific links here only after the guide is published and its canonical URL is confirmed.
 
 ## What lives here
 
