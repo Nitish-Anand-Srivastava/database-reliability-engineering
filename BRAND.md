@@ -6,10 +6,16 @@
 - **Tagline:** Engineering reliable, resilient and observable data platforms.
 - **Hero line:** Build reliable. Secure by design. Operate with observability.
 - **Website:** https://databaseinternalmechanism.com/
+- **Knowledge archive:** https://databaseinternalmechanism.com/articles/
+- **Repository:** https://github.com/Nitish-Anand-Srivastava/database-reliability-engineering
 
 ## Positioning
 
-A practical engineering publication for database administrators, database reliability engineers, database/platform engineers, architects and technical leaders. Content should prioritize production patterns, implementation context, version scope, validation, operational risk and rollback guidance.
+A practical engineering publication and implementation library for database administrators, database reliability engineers, database/platform engineers, architects and technical leaders. Content prioritizes production patterns, implementation context, version scope, validation, operational risk and rollback guidance.
+
+The publication and repository are one brand with complementary roles:
+- The **Knowledge Hub** explains concepts, architecture, design decisions, trade-offs and lessons learned.
+- The **GitHub repository** contains implementation assets such as scripts, diagnostics, runbooks, infrastructure examples, dashboards and tests.
 
 ## Core disciplines
 
@@ -17,6 +23,17 @@ A practical engineering publication for database administrators, database reliab
 2. Database Security — identity, least privilege, authentication, encryption, key management, secrets, network boundaries, audit and hardening.
 3. Database Observability — metrics, logs, traces, query and wait analysis, dashboards, alert engineering and actionable signals.
 4. Database Automation — infrastructure as code, CI/CD, repeatable operations and operational tooling.
+5. Database Platforms — engine-specific and managed database operations across relational and NoSQL technologies.
+
+## Logo system
+
+- **Primary mark:** standalone database/gear/shield symbol, without embedded wordmark or tagline.
+- **Current logo asset:** [DBRE symbol](https://nitishanandsrivastava.wordpress.com/wp-content/uploads/2026/12/database-reliability-engineering-symbol.png).
+- Use the symbol as a compact mark in the website header, repository README and social avatars.
+- Keep the publication name as live text beside or below the symbol; do not use a full-banner image as a small site logo.
+- On light surfaces, use a transparent or light-background logo variant with sufficient contrast.
+- On dark surfaces, use a transparent or dark-background variant with light foreground details.
+- Preserve the logo's proportions; do not stretch, recolor or add a rectangular background panel.
 
 ## Visual tokens
 
@@ -28,6 +45,8 @@ A practical engineering publication for database administrators, database reliab
 | Signal Blue | `#38BDF8` | Secondary highlight, used sparingly |
 | Cloud White | `#F1F5F9` | Light surfaces |
 | Steel Grey | `#94A3B8` | Muted labels and supporting text |
+| Card White | `#FFFFFF` | Reading and navigation cards |
+| Border | `#CBD5E1` | Card and section boundaries |
 
 ## Typography
 
@@ -46,6 +65,7 @@ Use precise grid-based diagrams, database layers, trust boundaries, directional 
 - Include expected outputs, validation checks, operational risks and rollback guidance where relevant.
 - Never claim production validation unless it has actually been performed.
 - Prefer vendor documentation and reproducible evidence for technical claims.
+- Link an article to implementation assets only when the relationship is real and the target URL/path has been verified.
 
 ## Social and article assets
 
@@ -56,4 +76,4 @@ Use precise grid-based diagrams, database layers, trust boundaries, directional 
 
 ## Governance
 
-This file is the working brand reference for this repository and publication. Changes to the publication name, tagline, palette or core positioning should be reflected here and in the website/social templates.
+This file is the working brand reference for this repository and publication. Changes to the publication name, tagline, palette, logo asset or core positioning should be reflected here and in the website/social templates.
