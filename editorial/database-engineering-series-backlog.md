@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 12 published; 3 covered by existing site articles; 85 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 15 published; 3 covered by existing site articles; 82 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -26,9 +26,9 @@
 1. **How to Choose the Right Database: A Workload-Driven Selection Framework** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-to-choose-the-right-database-workload-driven-selection/)
 2. **SQL vs NoSQL: Choosing a Database Based on Workload** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/sql-vs-nosql-choosing-database-based-on-workload/)
 3. **PostgreSQL vs MySQL: Choosing the Right Engine for Your Application** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/postgresql-vs-mysql-choosing-right-engine-for-application/)
-4. **PostgreSQL vs MongoDB: Relational Flexibility vs Document Model** — PLANNED
-5. **Redis vs DynamoDB: In-Memory Performance vs Persistent Key-Value Storage** — PLANNED
-6. **Cassandra vs DynamoDB: Designing for High Write Throughput** — PLANNED
+4. **PostgreSQL vs MongoDB: Relational Flexibility vs Document Model** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/postgresql-vs-mongodb-relational-flexibility-document-model/)
+5. **Redis vs DynamoDB: In-Memory Performance vs Persistent Key-Value Storage** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/redis-vs-dynamodb-in-memory-performance-persistent-key-value-storage/)
+6. **Cassandra vs DynamoDB: Designing for High Write Throughput** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/cassandra-vs-dynamodb-designing-high-write-throughput/)
 7. **Elasticsearch vs PostgreSQL: Search Engine or Relational Database?** — PLANNED
 8. **Neo4j vs Relational Databases: When Relationships Become the Workload** — PLANNED
 9. **ClickHouse vs Snowflake vs BigQuery: Choosing an Analytical Engine** — PLANNED
