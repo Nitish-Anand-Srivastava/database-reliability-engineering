@@ -1,0 +1,14 @@
+flowchart LR
+ A[Inventory and workload baseline] --> B[Provision target and test restore]
+ B --> C[Initial load]
+ C --> D[CDC or logical replication]
+ D --> E[Reconcile data and validate]
+ E --> F{Cutover gates pass?}
+ F -- No --> D
+ F -- Yes --> G[Fence source writes]
+ G --> H[Final catch-up and sequence validation]
+ H --> I[Switch application endpoint]
+ I --> J[Smoke tests and SLI monitoring]
+ J --> K{Stable through observation window?}
+ K -- No --> L[Execute approved recovery or forward-fix]
+ K -- Yes --> M[Close rollback window and retire source]
