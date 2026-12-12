@@ -1,135 +1,127 @@
-![Database Reliability Engineering](https://databaseinternalmechanism.com/wp-content/uploads/2026/12/database-reliability-engineering-logo.png?w=300)
+<p align="center">
+  <img src="https://nitishanandsrivastava.wordpress.com/wp-content/uploads/2026/12/database-reliability-engineering-symbol.png" alt="Database Reliability Engineering logo mark" width="150" />
+</p>
 
-# Database Reliability Engineering
+<h1 align="center">Database Reliability Engineering</h1>
 
-**Engineering reliable, resilient and observable data platforms.**
+<p align="center"><strong>Engineering reliable, resilient and observable data platforms.</strong></p>
 
-[Publication website](https://databaseinternalmechanism.com/) · [Knowledge archive](https://databaseinternalmechanism.com/articles/)
+<p align="center">
+  <a href="https://databaseinternalmechanism.com/">Knowledge Hub</a> ·
+  <a href="https://databaseinternalmechanism.com/articles/">Articles &amp; Guides</a> ·
+  <a href="docs/README.md">Documentation Index</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
-> Build reliable. Secure by design. Operate with observability.
+<p align="center">
+  <em>Build reliable. Secure by design. Operate with observability.</em>
+</p>
 
 ---
 
-This repository is now organized as a **hands-on senior DBRE toolkit** centered on:
+## About this repository
 
-- Aurora PostgreSQL and PostgreSQL operations
-- AWS database platform work
-- troubleshooting and performance tuning
-- automation and operational scripts
-- Terraform, Ansible, and platform workflows
-- observability, diagnostics, and interval reporting
+This is the engineering companion to [Database Reliability Engineering](https://databaseinternalmechanism.com/), a practical publication covering database architecture, reliability, operations, performance, security, automation and observability.
 
-## Top-level structure
+The two platforms serve different but connected purposes:
+
+- **Knowledge Hub:** explains concepts, architecture, engineering decisions, trade-offs and operational lessons.
+- **This repository:** provides implementation assets—diagnostic SQL, scripts, runbooks, infrastructure examples, dashboards, tests and automation.
+
+Where a published guide has a corresponding implementation, the guide and repository documentation link to one another. The repository remains useful independently; a blog article is not a prerequisite for using an asset.
+
+## Engineering domains
+
+| Domain | What you'll find |
+|---|---|
+| **Database platforms** | Engine-specific diagnostics and operating guidance for PostgreSQL/Aurora, SQL Server, Oracle, MySQL and other supported platforms |
+| **Reliability & HA/DR** | Availability, replication, failover readiness, backup/restore validation and recovery runbooks |
+| **Performance engineering** | Wait and I/O analysis, query diagnostics, workload review, capacity and maintenance signals |
+| **Observability** | Metrics, dashboards, alert rules, interval reports and actionable health signals |
+| **Automation & infrastructure** | Python, PowerShell, shell, Terraform, Ansible and deployment workflows |
+| **Migrations & lifecycle** | Migration planning, validation, operational controls and data lifecycle practices |
+
+## Start here
+
+| If you need to… | Start with |
+|---|---|
+| Find an engine-specific toolkit | [Platform index](platforms/README.md) |
+| Troubleshoot an operational issue | [Operations](operations/) |
+| Explore infrastructure and IaC | [Infrastructure](infrastructure/) |
+| Find scripts and automation | [Automation](automation/) |
+| Review dashboards and monitoring assets | [Observability](observability/) |
+| Explore migration guidance | [Migrations](migrations/) |
+| Understand architecture and engineering references | [Reference library](reference/) |
+| Browse the documentation map | [Documentation index](docs/README.md) |
+| Read the publication | [DBRE Knowledge Hub](https://databaseinternalmechanism.com/) |
+
+## Repository architecture
 
 ```text
 .
-|-- automation/        Reusable scripts, deployment helpers, and CI/CD utilities
-|-- data-platform/     Kept data-platform patterns and supporting benchmarks
-|-- infrastructure/    Terraform, Ansible, and shared infrastructure configuration
-|-- migrations/        Migration runbooks, cloud migration assets, and project migrations
-|-- observability/     Monitoring assets, dashboards, alerts, and database observability references
-|-- operations/        Runbooks, standards, maintenance, backup, replication, and failover content
-|-- platforms/         Engine and platform-specific DBRE toolkits (Aurora PostgreSQL, SQL Server, Azure SQL Database)
-|-- reference/         Architecture notes, repository guidance, case studies, and supporting reference material
-`-- archive/           Legacy or lower-priority content preserved intentionally but no longer the default authoring path
+├── automation/        Scripts, deployment helpers and operational automation
+├── data-platform/     Data-platform patterns and supporting benchmarks
+├── docs/              Documentation index, system design and diagrams
+├── infrastructure/    Terraform, Ansible and shared infrastructure configuration
+├── migrations/        Migration runbooks and cloud migration assets
+├── observability/     Dashboards, alerts, monitoring rules and reports
+├── operations/        Runbooks, backup, replication, maintenance and failover
+├── platforms/         Engine-specific and managed database toolkits
+├── projects/          Standalone engineering projects and tools
+├── reference/         Architecture notes, case studies and supporting references
+├── tests/             Synthetic fixtures and validation assets
+└── archive/           Preserved legacy material; not the default path for new work
 ```
 
-## Where to start
+For detailed placement rules, see [platform guidance](platforms/README.md) and [contribution standards](CONTRIBUTING.md).
 
-### Aurora PostgreSQL / AWS DBRE
+## Featured engineering assets
 
-- `platforms/aurora-postgresql/`
+### Database Fleet Health Analyzer
 
-This is the primary working area for:
+A read-only-by-default, multi-engine inventory and baseline health collector is being developed under [projects/fleet-health-analyzer](projects/fleet-health-analyzer/). Its adapter contract covers PostgreSQL, Aurora PostgreSQL, Oracle, SQL Server and MySQL. It uses normalized findings, per-target failure isolation and offline tests.
 
-- Aurora PostgreSQL diagnostics
-- PostgreSQL observability and interval reports
-- RDS Proxy / PgBouncer patterns
-- Kubernetes exporter and pooling integration
-- Aurora-focused infrastructure examples
+This is an evolving project, not a claim that every database check is implemented or production-validated. Consult its README for exact coverage, permissions, limitations and validation status. A missing or unevaluated check must never be interpreted as healthy.
 
-### Day-2 operational work
+### Aurora PostgreSQL
 
-- `operations/`
+The [Aurora PostgreSQL toolkit](platforms/aurora-postgresql/) is the primary working area for Aurora/PostgreSQL operations, observability reports, diagnostics, infrastructure examples and Kubernetes integrations.
 
-Use this for:
+### SQL Server and Azure SQL
 
-- incident and failover runbooks
-- backup and restore procedures
-- replication operations
-- maintenance standards
-- capacity, indexing, and workload reviews
+The [SQL Server toolkit](platforms/sql-server/) includes Always On Availability Group and WSFC troubleshooting, read-only diagnostic SQL, PowerShell evidence collection and Azure SQL HA/DR references.
 
-### Infra and automation
+See the [SQL Server engineering article map](platforms/sql-server/README.md#published-engineering-articles) for the corresponding publication series.
 
-- `infrastructure/`
-- `automation/`
+## Blog ↔ implementation map
 
-Use these for:
+The publication and code are maintained as a connected knowledge system:
 
-- Terraform / IaC
-- Ansible and environment configuration
-- deployment helpers and operational automation
+- Read the engineering context, architecture and trade-offs on the [Knowledge Hub](https://databaseinternalmechanism.com/).
+- Use the [article-to-code map](docs/ARTICLE-MAP.md) to find repository assets related to published guides.
+- Each platform README should link to relevant articles where a direct relationship exists.
+- When adding a substantial new article or toolkit, update the map and the corresponding cross-link.
 
-### Monitoring and observability
+Do not create speculative article URLs. Add links only after the article is published and its URL is verified.
 
-- `observability/`
+## Safety, validation and production use
 
-Use this for:
+This repository contains examples and tools with different levels of maturity. Before using any asset:
 
-- dashboards
-- alerts
-- monitoring rule sets
-- database observability reference outputs
+1. Read its local README and prerequisites.
+2. Confirm database engine/version, cloud service, permissions and dependencies.
+3. Review whether it is read-only or performs changes.
+4. Test in a non-production environment and inspect the output.
+5. Apply production change control, backups, monitoring and rollback planning where applicable.
 
-## Authoring rules for new content
+Diagnostic examples are intended to be read-only unless the individual asset explicitly documents otherwise. Do not assume that every script, infrastructure example or runbook is production-ready simply because it is present in the repository.
 
-When adding new material:
+## Brand and documentation standards
 
-1. Put Aurora/PostgreSQL-specific operational content under `platforms/aurora-postgresql/` unless it clearly belongs in `operations/` or `infrastructure/`.
-2. Put reusable runbooks and operating standards under `operations/`.
-3. Put infrastructure code under `infrastructure/`.
-4. Put scripts and deployment helpers under `automation/`.
-5. Put old or non-core material in `archive/` instead of mixing it into the active toolkit.
+- [BRAND.md](BRAND.md) defines the publication identity, palette, positioning and content quality standards.
+- [CONTRIBUTING.md](CONTRIBUTING.md) defines contribution, validation and safety expectations.
+- [docs/README.md](docs/README.md) is the documentation entry point.
 
-## Intentionally preserved legacy areas
+## License and reuse
 
-Some historical material remains under `archive/` because it may still be useful as reference, but it is **not** the default path for new work. The active opinionated structure is the top-level layout above.
-
-
-## Flagship engineering project: Database Fleet Health Analyzer
-
-A read-only-by-default, multi-engine inventory and baseline health collector is being developed under [projects/fleet-health-analyzer](projects/fleet-health-analyzer/). The initial adapter contract covers PostgreSQL, Aurora PostgreSQL, Oracle, SQL Server, and MySQL, with optional drivers, normalized findings, per-target failure isolation, and offline tests. This is an MVP foundation; consult its README for exact check coverage, permissions, limitations, and validation status. Do not interpret a missing or unevaluated check as a healthy result.
-
-## SQL Server / Azure SQL reliability engineering
-
-The repository now includes a dedicated SQL Server and Azure SQL workstream:
-
-- [SQL Server reliability toolkit](platforms/sql-server/): Always On AG and WSFC troubleshooting.
-- [AG / WSFC troubleshooting runbook](operations/sql-server/ag-wsfc-troubleshooting-runbook.md): evidence collection, lease/health-check triage, quorum, endpoints, listeners and failover decision gates.
-- [AG health diagnostic SQL](platforms/sql-server/diagnostics/ag-health-diagnostics.sql): read-only replica, database, queue and endpoint snapshot.
-- [AG/WSFC log analyzer](automation/powershell/Invoke-AgLogAnalysis.ps1): correlates text CLUSTER.LOG and SQL ERRORLOG with exported Windows event CSV files.
-- [Azure SQL Database HA/DR checklist](platforms/azure-sql-database/azure-sql-db-ha-dr-checklist.md): zone redundancy, geo-replication, failover groups and application recovery.
-- [WSFC state snapshot](automation/powershell/Get-AgWsfcSnapshot.ps1): read-only node, group, resource, network and quorum evidence export.
-- [Azure SQL failover-group inventory](automation/powershell/Get-AzureSqlFailoverGroupInventory.ps1): read-only Az.Sql inventory with CSV/JSON evidence exports.
-- [SQL Server engineering article series](platforms/sql-server/README.md#published-engineering-articles): nine published operational deep dives.
-
-Azure SQL Database PaaS is treated separately from SQL Server on WSFC/Azure VMs. The tools are diagnostic-only; they do not trigger failover, force quorum, resume data movement or change production configuration.
-
-
-## Multi-engine diagnostics and cloud decision assets
-
-The December 2026 DBRE expansion adds read-only starter diagnostics and decision references:
-
-- [Oracle session and wait snapshot](platforms/oracle/diagnostics/oracle-session-wait-snapshot.sql)
-- [PostgreSQL health snapshot](platforms/postgresql/diagnostics/postgres-health-snapshot.sql)
-- [MySQL replication health snapshot](platforms/mysql/diagnostics/mysql-replication-health.sql)
-- [SQL Server wait and I/O snapshot](platforms/sql-server/diagnostics/sql-server-wait-and-io-snapshot.sql)
-- [AWS RDS inventory](automation/python/aws-rds-inventory.py)
-- [Azure Database for PostgreSQL inventory](automation/powershell/Get-AzurePostgresInventory.ps1)
-- [PostgreSQL connection pressure report](automation/python/postgres-connection-pressure.py)
-- [Backup and restore validation checklist](operations/database-backup-restore-validation-checklist.md)
-- [Managed PostgreSQL comparison matrix](platforms/cloud/managed-postgresql-comparison-matrix.md)
-- [Azure SQL deployment decision matrix](platforms/sql-server/azure-sql-deployment-decision-matrix.md)
-
-All diagnostic SQL is intended to be read-only. Cloud inventory examples use describe/list operations. Confirm permissions, engine version, module version, and output fields in a non-production environment before standardizing them. The assets are starting points, not a substitute for release-specific validation or production change control.
+Review the repository's [LICENSE](LICENSE) before redistributing or reusing code. Third-party names and product marks remain the property of their respective owners.
