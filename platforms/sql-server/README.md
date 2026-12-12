@@ -20,7 +20,7 @@ This toolkit covers SQL Server Always On Availability Groups (AG), Windows Serve
 
 ## Published engineering articles
 
-The accompanying technical series is published on [Database Internal Mechanism](https://databaseinternalmechanism.com/):
+The accompanying technical series is published on [Database Reliability Engineering](https://databaseinternalmechanism.com/). Use the [article-to-code map](../../docs/ARTICLE-MAP.md#sql-server-and-azure-sql-engineering-series) to navigate from each guide to its related implementation assets.
 
 1. [Always On AG failover troubleshooting: WSFC-first evidence correlation](https://databaseinternalmechanism.com/2026/12/11/sql-server-always-on-ag-failover-troubleshooting-wsfc/)
 2. [Azure SQL Database HA/DR: zone redundancy, geo-replication and failover groups](https://databaseinternalmechanism.com/2026/12/11/azure-sql-database-ha-dr-zone-redundancy-geo-replication-failover-groups/)
