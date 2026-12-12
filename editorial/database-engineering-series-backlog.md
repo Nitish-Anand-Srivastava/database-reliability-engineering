@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 37 published; 4 covered by existing site articles; 59 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 39 published; 4 covered by existing site articles; 57 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -58,8 +58,8 @@
 
 1. **What Happens Inside a Database When 10,000 Queries Arrive Simultaneously?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-internals-10000-queries-simultaneously/)
 2. **How Connection Pooling Changes Database Throughput** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-connection-pooling-changes-database-throughput-sizing-queueing/)
-3. **Why More CPU Does Not Always Mean Better Database Performance** — PLANNED
-4. **Buffer Cache vs Operating System Page Cache** — PLANNED
+3. **Why More CPU Does Not Always Mean Better Database Performance** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/why-more-cpu-does-not-always-mean-better-database-performance/)
+4. **Buffer Cache vs Operating System Page Cache** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/buffer-cache-vs-operating-system-page-cache-database-reads/)
 5. **How Database Lock Contention Limits Scalability** — PLANNED
 6. **MVCC Internals: PostgreSQL vs Oracle vs MySQL** — PLANNED
 7. **WAL, Redo and Transaction Logs: How Databases Guarantee Durability** — PLANNED
