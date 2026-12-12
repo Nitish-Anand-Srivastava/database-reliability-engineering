@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 9 published; 3 covered by existing site articles; 88 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 12 published; 3 covered by existing site articles; 85 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -17,15 +17,15 @@
 7. **Read Scaling: Replicas, Caching or Query Optimization?** — COVERED BY EXISTING ARTICLE · [Database Read Replicas: Read Scaling, Staleness and Routing Patterns](https://databaseinternalmechanism.com/2026/12/11/database-read-replicas-read-scaling-staleness-routing/)
 8. **Write Scaling: Partitioning, Sharding or Distributed SQL?** — COVERED BY EXISTING ARTICLES · [Designing a Database Architecture for 10x Traffic Growth](https://databaseinternalmechanism.com/2026/12/12/designing-database-architecture-10x-traffic-growth/) · [Vertical vs Horizontal Database Scaling: Where Is the Breaking Point?](https://databaseinternalmechanism.com/2026/12/12/vertical-vs-horizontal-database-scaling-breaking-point/)
 9. **Handling Database Traffic Spikes Without Overprovisioning** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/handling-database-traffic-spikes-without-overprovisioning/)
-10. **Designing Databases for Flash Sales and Sudden Traffic Surges** — PLANNED
+10. **Designing Databases for Flash Sales and Sudden Traffic Surges** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-databases-for-flash-sales-and-traffic-surges/)
 11. **Database Backpressure: Protecting the Database During Overload** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-backpressure-protecting-database-during-overload/)
 12. **Database Autoscaling: What Can Actually Scale Automatically?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-autoscaling-what-can-actually-scale-automatically/)
 
 ## Series 2: Choosing the Right Database
 
 1. **How to Choose the Right Database: A Workload-Driven Selection Framework** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/how-to-choose-the-right-database-workload-driven-selection/)
-2. **SQL vs NoSQL: How to Choose Based on Workload, Not Trends** — PLANNED
-3. **PostgreSQL vs MySQL: Which One Should Power Your Application?** — PLANNED
+2. **SQL vs NoSQL: Choosing a Database Based on Workload** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/sql-vs-nosql-choosing-database-based-on-workload/)
+3. **PostgreSQL vs MySQL: Choosing the Right Engine for Your Application** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/postgresql-vs-mysql-choosing-right-engine-for-application/)
 4. **PostgreSQL vs MongoDB: Relational Flexibility vs Document Model** — PLANNED
 5. **Redis vs DynamoDB: In-Memory Performance vs Persistent Key-Value Storage** — PLANNED
 6. **Cassandra vs DynamoDB: Designing for High Write Throughput** — PLANNED
