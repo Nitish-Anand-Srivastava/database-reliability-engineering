@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 65 published; 4 covered by existing site articles; 31 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 85 published; 7 covered by existing site articles; 8 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -87,13 +87,13 @@
 ## Series 6: Cloud Database Architecture Comparisons
 
 1. **Aurora PostgreSQL vs AlloyDB vs Azure Database for PostgreSQL** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aurora-postgresql-vs-alloydb-vs-azure-database-for-postgresql/)
-2. **DynamoDB vs Azure Cosmos DB vs Google Cloud Firestore** — PLANNED
+2. **DynamoDB vs Azure Cosmos DB vs Google Cloud Firestore** — COVERED BY EXISTING ARTICLE · [Cloud NoSQL Comparison](https://databaseinternalmechanism.com/2026/12/11/dynamodb-vs-azure-cosmos-db-vs-google-cloud-firestore-cloud-nosql-comparison/)
 3. **AWS RDS vs Azure SQL vs Google Cloud SQL** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aws-rds-vs-azure-sql-vs-google-cloud-sql-managed-relational-databases/)
 4. **Amazon Redshift vs Microsoft Fabric Warehouse vs BigQuery** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/amazon-redshift-vs-microsoft-fabric-warehouse-vs-bigquery/)
 5. **Aurora Serverless vs Azure SQL Serverless: Workload Fit and Trade-Offs** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/aurora-serverless-vs-azure-sql-serverless-workload-fit-tradeoffs/)
 6. **Designing Global Database Architectures Across AWS, Azure and GCP** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-global-database-architectures-across-aws-azure-gcp/)
 7. **Cloud Database Failover: What Happens During a Regional Outage?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/cloud-database-failover-what-happens-during-regional-outage/)
-8. **Managed Database vs Self-Managed Database on Kubernetes** — PLANNED
+8. **Managed Database vs Self-Managed Database on Kubernetes** — COVERED BY EXISTING ARTICLE · [PostgreSQL on Kubernetes vs Managed Cloud PostgreSQL](https://databaseinternalmechanism.com/2026/12/11/postgresql-kubernetes-vs-managed-cloud-postgresql-operational-decision/)
 9. **Cloud Database Networking: PrivateLink, Private Endpoints and PSC** — PLANNED
 10. **Database FinOps: Comparing Equivalent Workloads Across Clouds** — PLANNED
 
@@ -118,7 +118,7 @@
 2. **Designing a Database Architecture for One Million Daily Active Users** — PLANNED
 3. **Designing a Multi-Region Database: Consistency, Latency and Failure Domains** — PLANNED
 4. **The Complete Database Architecture Review Checklist** — PLANNED
-5. **Establishing Database SLOs and Error Budgets** — PLANNED
+5. **Establishing Database SLOs and Error Budgets** — COVERED BY EXISTING ARTICLE · [Database SLOs, SLIs and Error Budgets](https://databaseinternalmechanism.com/2026/12/11/database-slos-slis-error-budgets-practical-framework/)
 6. **Building a Database Service Catalog for Enterprise Engineering** — PLANNED
 7. **Designing Database Ownership and Operational Boundaries** — PLANNED
 8. **Database Migration Strategy: Zero Downtime Is a Set of Trade-Offs** — PLANNED
