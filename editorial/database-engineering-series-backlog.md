@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 18 published; 3 covered by existing site articles; 79 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 21 published; 3 covered by existing site articles; 76 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -32,9 +32,9 @@
 7. **Elasticsearch vs PostgreSQL: Search Engine or Relational Database?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/elasticsearch-vs-postgresql-search-engine-or-relational-database/)
 8. **Neo4j vs Relational Databases: When Relationships Become the Workload** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/neo4j-vs-relational-databases-when-relationships-become-workload/)
 9. **ClickHouse vs Snowflake vs BigQuery: Choosing an Analytical Engine** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/clickhouse-vs-snowflake-vs-bigquery-choosing-analytical-engine/)
-10. **TimescaleDB vs InfluxDB: Time-Series Database Architecture** — PLANNED
-11. **CockroachDB vs YugabyteDB vs TiDB: Distributed SQL Compared** — PLANNED
-12. **SQL Server vs PostgreSQL: Enterprise Workload Selection** — PLANNED
+10. **TimescaleDB vs InfluxDB: Time-Series Database Architecture** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/timescaledb-vs-influxdb-time-series-database-architecture/)
+11. **CockroachDB vs YugabyteDB vs TiDB: Distributed SQL Compared** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/cockroachdb-vs-yugabytedb-vs-tidb-distributed-sql-compared/)
+12. **SQL Server vs PostgreSQL: Enterprise Workload Selection** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/sql-server-vs-postgresql-enterprise-workload-selection/)
 13. **Aurora PostgreSQL vs RDS PostgreSQL vs PostgreSQL on EC2** — PLANNED
 14. **Azure SQL Database vs Managed Instance vs SQL Server on Azure VM** — PLANNED
 15. **One Application, Multiple Databases: Designing Polyglot Persistence** — PLANNED
