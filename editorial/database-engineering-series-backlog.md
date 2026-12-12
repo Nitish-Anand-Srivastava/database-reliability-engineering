@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 36 published; 4 covered by existing site articles; 60 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 37 published; 4 covered by existing site articles; 59 planned. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -52,7 +52,7 @@
 9. **Designing a Messaging Platform Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-messaging-platform-database-conversations-delivery-read-state/)
 10. **Designing a Multi-Tenant SaaS Database** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-multi-tenant-saas-database-isolation-noisy-neighbours-lifecycle/)
 11. **Designing a Real-Time Analytics Platform** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-real-time-analytics-platform-ingestion-stream-processing-serving/)
-12. **Designing a Global Database Architecture** — PLANNED
+12. **Designing a Global Database Architecture** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-global-database-architecture-data-locality-consistency-regional-failure/)
 
 ## Series 4: Database Internals Under Pressure
 
