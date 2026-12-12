@@ -4,15 +4,15 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Promote published articles on LinkedIn in a paced sequence.
 
-**Progress:** 3 published; 97 planned. The first three articles are live.
+**Progress:** 6 published; 94 planned. The first six articles in the programme are live.
 
 ## Series 1: Database System Design and Exponential Workloads
 
 1. **Database System Design: A Workload-First Framework for Architecture Decisions** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-system-design-workload-first-architecture-framework/)
 2. **Your Database Is Growing 10x: What Breaks First?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-growing-10x-what-breaks-first-capacity-scaling/)
-3. **Designing a Database Architecture for 10x Traffic Growth** — PLANNED
-4. **Vertical vs Horizontal Scaling: Where Is the Breaking Point?** — PLANNED
-5. **Sizing Database Capacity for 100K, 500K and 1M Operations per Second** — PLANNED
+3. **Designing a Database Architecture for 10x Traffic Growth** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-database-architecture-10x-traffic-growth/)
+4. **Vertical vs Horizontal Database Scaling: Where Is the Breaking Point?** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/vertical-vs-horizontal-database-scaling-breaking-point/)
+5. **Database Capacity Planning: Modelling 100K, 500K and 1M Operations per Second** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-capacity-planning-100k-500k-1m-operations-per-second/)
 6. **Database Connection Storms: Why Systems Collapse Under Traffic** — PLANNED
 7. **Read Scaling: Replicas, Caching or Query Optimization?** — PLANNED
 8. **Write Scaling: Partitioning, Sharding or Distributed SQL?** — PLANNED
