@@ -4,7 +4,7 @@
 
 **Editorial standard:** workload-first, technically qualified, version-aware, explicit about assumptions and trade-offs, production-safe, no fabricated benchmarks or employer-confidential details. Add an editable Excalidraw source and rendered diagram when the architecture or data flow benefits from one. Link implementation assets in this repository where they add real value. Publish each article with SEO metadata, canonical URL checks and subscriber-email suppression. Maintain one series-level LinkedIn announcement. Do not create individual article promotions unless explicitly requested.
 
-**Progress:** 85 published; 7 covered by existing site articles; 8 planned. Existing coverage is linked below to prevent duplicate publishing.
+**Progress:** 93 published; 7 covered by existing site articles; 0 planned. The 100-topic roadmap is complete. Existing coverage is linked below to prevent duplicate publishing.
 
 ## Series 1: Database System Design and Exponential Workloads
 
@@ -121,14 +121,14 @@
 5. **Establishing Database SLOs and Error Budgets** — COVERED BY EXISTING ARTICLE · [Database SLOs, SLIs and Error Budgets](https://databaseinternalmechanism.com/2026/12/11/database-slos-slis-error-budgets-practical-framework/)
 6. **Building a Database Service Catalog for Enterprise Engineering** — PLANNED
 7. **Designing Database Ownership and Operational Boundaries** — PLANNED
-8. **Database Migration Strategy: Zero Downtime Is a Set of Trade-Offs** — PLANNED
-9. **Building a Database Platform Team: Responsibilities and Interfaces** — PLANNED
-10. **Database Security Architecture: Identity, Secrets and Least Privilege** — PLANNED
-11. **Designing Backup and Restore Validation as an Engineering Control** — PLANNED
-12. **Database Lifecycle Engineering: Provision, Upgrade, Scale and Retire** — PLANNED
-13. **Architecture Decision Records for Database Platform Choices** — PLANNED
-14. **How Principal Engineers Evaluate Build vs Buy for Data Platforms** — PLANNED
-15. **Measuring the Business Impact of Database Reliability Engineering** — PLANNED
+8. **Database Migration Strategy: Zero Downtime Is a Set of Trade-Offs** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-migration-strategy-zero-downtime-tradeoffs/)
+9. **Building a Database Platform Team: Responsibilities and Interfaces** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/building-database-platform-team-responsibilities-interfaces/)
+10. **Database Security Architecture: Identity, Secrets and Least Privilege** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-security-architecture-identity-secrets-least-privilege/)
+11. **Designing Backup and Restore Validation as an Engineering Control** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/designing-backup-restore-validation-engineering-control/)
+12. **Database Lifecycle Engineering: Provision, Upgrade, Scale and Retire** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/database-lifecycle-engineering-provision-upgrade-scale-retire/)
+13. **Architecture Decision Records for Database Platform Choices** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/architecture-decision-records-database-platform-choices/)
+14. **How Principal Engineers Evaluate Build vs Buy for Data Platforms** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/principal-engineers-build-vs-buy-data-platforms/)
+15. **Measuring the Business Impact of Database Reliability Engineering** — PUBLISHED · [Article](https://databaseinternalmechanism.com/2026/12/12/measuring-business-impact-database-reliability-engineering/)
 
 ## Publication and quality gate
 
